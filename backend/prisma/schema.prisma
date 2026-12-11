@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  slug      String    @unique @db.VarChar(60)
+  name      String    @db.VarChar(80)
+  sortOrder Int       @default(0)
+  projects  Project[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Project {
+  id               Int            @id @default(autoincrement())
+  slug             String         @unique @db.VarChar(100)
+  title            String         @db.VarChar(150)
+  shortDescription String         @db.VarChar(320)
+  fullDescription  String         @db.Text
+  role             String         @db.VarChar(100)
+  year             Int
+  featured         Boolean        @default(false)
+  sortOrder        Int            @default(0)
+  repoUrl          String         @db.VarChar(255)
+  liveUrl          String?        @db.VarChar(255)
+  thumbnailUrl     String         @db.VarChar(255)
+  thumbnailAlt     String         @db.VarChar(200)
+  techStack        Json
+  highlights       Json
+  categoryId       Int
+  category         Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images           ProjectImage[]
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([categoryId])
+  @@index([featured, sortOrder])
+}
+
+model ProjectImage {
+  id        Int      @id @default(autoincrement())
+  projectId Int
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String   @db.VarChar(255)
+  alt       String   @db.VarChar(200)
+  caption   String?  @db.VarChar(255)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([projectId, sortOrder])
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  email     String   @db.VarChar(150)
+  phone     String   @db.VarChar(25)
+  subject   String   @db.VarChar(40)
+  message   String   @db.Text
+  ipHash    String?  @db.VarChar(64)
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique @db.VarChar(60)
+  passwordHash String   @db.VarChar(255)
+  displayName  String   @db.VarChar(100)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSection {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique @db.VarChar(60)
+  data      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

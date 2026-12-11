@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="wBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1628"/>
+      <stop offset="55%" stop-color="#112442"/>
+      <stop offset="100%" stop-color="#07101E"/>
+    </linearGradient>
+    <radialGradient id="wGlow" cx="20%" cy="15%" r="60%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#wBg)"/>
+  <rect width="800" height="450" fill="url(#wGlow)"/>
+  <rect x="24" y="24" width="752" height="402" rx="8" fill="#0F1C32" stroke="#263C60" stroke-width="1.5"/>
+
+  <line x1="24" y1="72" x2="776" y2="72" stroke="#1E3252" stroke-width="1"/>
+  <rect x="44" y="40" width="8" height="16" rx="2" fill="#38BDF8"/>
+  <text x="64" y="53" fill="#BAE6FD" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="600">Web Application</text>
+  <text x="752" y="53" text-anchor="end" fill="#9BB0CC" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">2026 • Live</text>
+
+  <text x="44" y="124" fill="#F8FAFC" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="32" font-weight="600">ResepKuliner</text>
+  <text x="44" y="154" fill="#A3B5CF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15">React • Bootstrap 5 • React Router • Context API</text>
+
+  <!-- Browser UI Wireframe -->
+  <rect x="44" y="184" width="712" height="218" rx="6" fill="#08101E" stroke="#223657" stroke-width="1"/>
+  <rect x="44" y="184" width="712" height="44" rx="6" fill="#132440"/>
+  <line x1="44" y1="228" x2="756" y2="228" stroke="#223657" stroke-width="1"/>
+  <rect x="64" y="196" width="440" height="22" rx="4" fill="#091324" stroke="#23385A" stroke-width="1"/>
+  <text x="76" y="211" fill="#9BB4D4" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">https://resep-kuliner-eight.vercel.app</text>
+  <rect x="650" y="196" width="86" height="22" rx="4" fill="#0F6CBD"/>
+  <text x="693" y="211" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11" font-weight="600">Preview UI</text>
+
+  <rect x="64" y="252" width="208" height="128" rx="6" fill="#101D35" stroke="#233759" stroke-width="1"/>
+  <rect x="78" y="266" width="52" height="18" rx="4" fill="#38BDF8" fill-opacity="0.18"/>
+  <text x="86" y="279" fill="#B9E4FF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="10" font-weight="600">Katalog</text>
+  <text x="78" y="308" fill="#F4F7FB" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="600">Pencarian Instan</text>
+  <text x="78" y="330" fill="#9BB0CC" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5">Filter judul &amp; kategori</text>
+  <rect x="78" y="348" width="110" height="8" rx="4" fill="#1E3459"/>
+  <rect x="78" y="362" width="76" height="6" rx="3" fill="#1A2C4B"/>
+  <rect x="288" y="252" width="208" height="128" rx="6" fill="#101D35" stroke="#233759" stroke-width="1"/>
+  <rect x="302" y="266" width="52" height="18" rx="4" fill="#38BDF8" fill-opacity="0.18"/>
+  <text x="310" y="279" fill="#B9E4FF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="10" font-weight="600">Detail</text>
+  <text x="302" y="308" fill="#F4F7FB" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="600">Bahan &amp; Langkah</text>
+  <text x="302" y="330" fill="#9BB0CC" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5">Panduan masak terstruktur</text>
+  <rect x="302" y="348" width="110" height="8" rx="4" fill="#1E3459"/>
+  <rect x="302" y="362" width="76" height="6" rx="3" fill="#1A2C4B"/>
+  <rect x="512" y="252" width="208" height="128" rx="6" fill="#101D35" stroke="#233759" stroke-width="1"/>
+  <rect x="526" y="266" width="52" height="18" rx="4" fill="#38BDF8" fill-opacity="0.18"/>
+  <text x="534" y="279" fill="#B9E4FF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="10" font-weight="600">Auth</text>
+  <text x="526" y="308" fill="#F4F7FB" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="600">Kelola Resep</text>
+  <text x="526" y="330" fill="#9BB0CC" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5">Protected route pengguna</text>
+  <rect x="526" y="348" width="110" height="8" rx="4" fill="#1E3459"/>
+  <rect x="526" y="362" width="76" height="6" rx="3" fill="#1A2C4B"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1324"/>
+      <stop offset="60%" stop-color="#101E38"/>
+      <stop offset="100%" stop-color="#070D1A"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="85%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#52A8FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#52A8FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#spot)"/>
+  <rect x="24" y="24" width="752" height="402" rx="8" fill="#111D33" fill-opacity="0.9" stroke="#243757" stroke-width="1.5"/>
+
+  <line x1="24" y1="72" x2="776" y2="72" stroke="#1E304E" stroke-width="1"/>
+  <rect x="44" y="40" width="8" height="16" rx="2" fill="#52A8FF"/>
+  <text x="64" y="53" fill="#B5D7FA" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="600">Backend &amp; Keamanan • Desktop GUI</text>
+  <text x="752" y="53" text-anchor="end" fill="#9BB0CC" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">2026 • Kolaborasi</text>
+
+  <text x="44" y="128" fill="#F8FAFC" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="32" font-weight="600">TheRealAnnaKav</text>
+  <text x="44" y="158" fill="#A3B5CF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15">Electron.js Desktop GUI • Integrasi Mesin Pemindai C Rekan Tim</text>
+
+  <rect x="44" y="192" width="712" height="210" rx="6" fill="#080F1D" stroke="#203252" stroke-width="1"/>
+  <rect x="44" y="192" width="712" height="36" rx="6" fill="#152B4A" fill-opacity="0.65"/>
+  <line x1="44" y1="228" x2="756" y2="228" stroke="#203252" stroke-width="1"/>
+  <text x="64" y="215" fill="#9BCBFF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="600">Peran Saya: Antarmuka Desktop (Electron.js)</text>
+  <line x1="54" y1="250" x2="54" y2="380" stroke="#52A8FF" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="68" y="278" fill="#D2DEEE" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">GUI     Tata letak panel pemindaian &amp; kontrol folder desktop</text>
+  <text x="68" y="306" fill="#D2DEEE" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">BRIDGE  Integrasi Electron.js dengan mesin C rekan kolaborator</text>
+  <text x="68" y="334" fill="#D2DEEE" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">STATUS  Tampilan ringkasan deteksi ancaman &amp; log hasil scan</text>
+  <text x="68" y="362" fill="#D2DEEE" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">ACTION  Antarmuka pengelolaan daftar karantina file</text>
+</svg>
