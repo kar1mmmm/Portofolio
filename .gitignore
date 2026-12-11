@@ -48,20 +48,16 @@ desktop.ini
 *.swo
 *~
 
-# AI & Agent files / workflow artifacts
-AGENT.md
-AGENT *.md
-AGENTS.md
-CLAUDE.md
-GEMINI.md
-.agent/
-.agents/
-.claude/
-.gemini/
-.cursor/
-.cursorrules
-.windsurf/
-.windsurfrules
-.aider*
-.github/copilot-instructions.md
+# AI Agent instructions (khusus file yang ada di proyek ini)
+frontend/JULIAN.md
+frontend/ELEANOR.md
+frontend/SEDRICK.md
+backend/MARCUS.md
+
+# Dokumentasi internal, pedoman tugas, naskah & screenshot
 docs/
+SOAL PROJECT UJIAN AKHIR-1-3 (1).pdf
+Screenshot*.png
+data_diri_abdul_karim_algazali.md
+script.md
+/package-lock.json
