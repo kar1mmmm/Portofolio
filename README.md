@@ -26,17 +26,6 @@ S1 Informatika, Fakultas Teknologi Informasi, Universitas Andalas
 
 ---
 
-## Informasi Akademik
-
-| Keterangan | Detail |
-|---|---|
-| **Mahasiswa** | Abdul Karim Algazali (`NIM: 2511532029`) |
-| **Dosen Pengampu** | Nurfiah, S.ST., M.Kom. |
-| **Program Studi** | S1 Informatika — Universitas Andalas |
-| **GitHub** | [@kar1mmmm](https://github.com/kar1mmmm) |
-
----
-
 ## Ringkasan Proyek
 
 Website portofolio responsif dan Custom JS CMS yang dibangun dengan **Bootstrap 5** (`react-bootstrap` + `bootstrap-icons`) di atas arsitektur **Vite Multi-Page + React**, terhubung ke REST API backend **Node.js, Express 5, Prisma ORM, dan MySQL/MariaDB**.
