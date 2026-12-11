@@ -2,8 +2,6 @@
 
 # Website Portofolio & Custom JS CMS — Abdul Karim Algazali
 
-**Tugas Project Ujian Akhir Mata Kuliah Desain Web**  
-S1 Informatika, Fakultas Teknologi Informasi, Universitas Andalas
 
 <p>
   <a href="https://skillicons.dev">
