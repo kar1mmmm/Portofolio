@@ -56,11 +56,11 @@ export default function AdminLogin({ onSuccess, sessionNotice, theme, onToggleTh
         <Card className="fp-card shadow-sm">
           <Card.Body className="p-4 p-md-5">
             <div className="mb-4">
-              <span className="fp-badge-category mb-2 d-inline-block">Custom JS CMS</span>
+              {/* <span className="fp-badge-category mb-2 d-inline-block">Custom JS CMS</span> */}
               <h1 className="fp-heading-md mb-1">Masuk Dashboard Admin</h1>
-              <p className="small fp-text-muted mb-0">
+              {/* <p className="small fp-text-muted mb-0">
                 Kelola proyek, kategori, konten profil/skills/timeline, dan kotak masuk pesan.
-              </p>
+              </p> */}
             </div>
 
             {sessionNotice ? (
