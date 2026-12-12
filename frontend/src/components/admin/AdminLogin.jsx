@@ -38,10 +38,10 @@ export default function AdminLogin({ onSuccess, sessionNotice, theme, onToggleTh
       <Container style={{ maxWidth: '440px' }}>
         <div className="d-flex justify-content-between align-items-center mb-4">
           <a href="index.html" className="fp-brand text-decoration-none">
-            <span className="fp-brand-mark" aria-hidden="true">
+            <span className="fp-brand-mark" aria-hidden="false">
               AK
             </span>
-            <span>Portal CMS</span>
+            {/* <span>Portal CMS</span> */}
           </a>
           <button
             type="button"
