@@ -8,48 +8,46 @@ export default function JourneyAccordion() {
   return (
     <section className="fp-section fp-section-subtle" aria-labelledby="journey-heading">
       <Container>
-        <Row className="gy-4 align-items-start">
+        <Row className="gy-4">
           <Col lg={4}>
-            <Reveal>
-              <div className="fp-sticky-panel">
-                <p className="fp-section-eyebrow mb-2">
-                  <span className="fp-index">02</span>
-                  <span aria-hidden="true">/</span>
-                  <span>Rekam Jejak</span>
-                </p>
-                <h2 id="journey-heading" className="fp-heading-lg mb-3">
-                  Pendidikan, Pengalaman &amp; Pencapaian
-                </h2>
-                <p className="fp-text-muted mb-4">
-                  Klik setiap bagian pada daftar rekam jejak berikut untuk meninjau lini masa
-                  perjalanan akademik, pelatihan komunitas, dan capaian proyek nyata.
-                </p>
+            <div className="fp-sticky-panel">
+              <p className="fp-section-eyebrow mb-2">
+                <span className="fp-index">02</span>
+                <span aria-hidden="true">/</span>
+                <span>Rekam Jejak</span>
+              </p>
+              <h2 id="journey-heading" className="fp-heading-lg mb-3">
+                Pendidikan, Pengalaman &amp; Pencapaian
+              </h2>
+              <p className="fp-text-muted mb-4">
+                Buka setiap bagian rekam jejak berikut untuk melihat lini masa perjalanan akademik,
+                pelatihan komunitas, dan capaian proyek nyata.
+              </p>
 
-                <div className="fp-quiet-list">
-                  <div className="fp-stack-row">
-                    <span className="small fp-text-muted">Pendidikan</span>
-                    <span className="fp-mono fw-semibold small">{educationTimeline.length} entri</span>
-                  </div>
-                  <div className="fp-stack-row">
-                    <span className="small fp-text-muted">Pengalaman &amp; Pelatihan</span>
-                    <span className="fp-mono fw-semibold small">{experienceTimeline.length} entri</span>
-                  </div>
-                  <div className="fp-stack-row">
-                    <span className="small fp-text-muted">Pencapaian</span>
-                    <span className="fp-mono fw-semibold small">{achievementTimeline.length} entri</span>
-                  </div>
+              <div className="fp-quiet-list">
+                <div className="fp-stack-row">
+                  <span className="small fp-text-muted">Pendidikan</span>
+                  <span className="fp-mono fw-semibold small">{educationTimeline.length} entri</span>
+                </div>
+                <div className="fp-stack-row">
+                  <span className="small fp-text-muted">Pengalaman &amp; Komunitas</span>
+                  <span className="fp-mono fw-semibold small">{experienceTimeline.length} entri</span>
+                </div>
+                <div className="fp-stack-row">
+                  <span className="small fp-text-muted">Pencapaian Utama</span>
+                  <span className="fp-mono fw-semibold small">{achievementTimeline.length} entri</span>
                 </div>
               </div>
-            </Reveal>
+            </div>
           </Col>
 
           <Col lg={8}>
-            <Reveal delay={0.08}>
+            <Reveal delay={0.04}>
               <Accordion defaultActiveKey="0" className="fp-accordion">
                 <Accordion.Item eventKey="0">
                   <Accordion.Header>
                     <i className="bi bi-mortarboard me-2" aria-hidden="true" />
-                    Pendidikan (Education Timeline)
+                    Pendidikan
                   </Accordion.Header>
                   <Accordion.Body className="p-4">
                     <ol className="fp-timeline-list">
@@ -68,7 +66,7 @@ export default function JourneyAccordion() {
                 <Accordion.Item eventKey="1">
                   <Accordion.Header>
                     <i className="bi bi-briefcase me-2" aria-hidden="true" />
-                    Pengalaman &amp; Pelatihan (Experience Timeline)
+                    Pengalaman &amp; Komunitas
                   </Accordion.Header>
                   <Accordion.Body className="p-4">
                     <ol className="fp-timeline-list">
@@ -87,7 +85,7 @@ export default function JourneyAccordion() {
                 <Accordion.Item eventKey="2">
                   <Accordion.Header>
                     <i className="bi bi-award me-2" aria-hidden="true" />
-                    Pencapaian (Achievement Timeline)
+                    Pencapaian Utama
                   </Accordion.Header>
                   <Accordion.Body className="p-4">
                     <ol className="fp-timeline-list">

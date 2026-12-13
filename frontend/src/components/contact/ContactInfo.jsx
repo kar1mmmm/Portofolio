@@ -1,8 +1,25 @@
+import { useEffect, useState } from 'react';
 import { Card } from 'react-bootstrap';
 import { useSiteContent } from '../../lib/SiteContentContext';
 
 export default function ContactInfo() {
   const { profile } = useSiteContent();
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
+
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   return (
     <div className="d-flex flex-column gap-4">
@@ -28,7 +45,7 @@ export default function ContactInfo() {
                 <div className="fw-semibold">Email</div>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="text-decoration-none d-inline-flex align-items-center py-1 fp-contact-email-link"
+                  className="d-inline-flex align-items-center py-1 fp-contact-email-link"
                 >
                   {profile.email}
                 </a>
@@ -74,12 +91,30 @@ export default function ContactInfo() {
           <h2 className="fp-heading-sm mb-1">Lokasi Kampus</h2>
           <p className="fp-text-muted small mb-3">Universitas Andalas — Limau Manis, Padang</p>
           <div className="fp-map-shell">
-            <iframe
-              src={profile.mapEmbedUrl}
-              title={`Peta lokasi — ${profile.location}`}
-              className="fp-map-frame"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <div className="fp-map-fallback" aria-hidden="true">
+              <i className="bi bi-geo-alt fs-4 fp-accent-text mb-2" />
+              <div className="fw-semibold small">{profile.location}</div>
+              <div className="small">Universitas Andalas — Limau Manis, Padang</div>
+            </div>
+            {isOnline ? (
+              <iframe
+                src={profile.mapEmbedUrl}
+                title={`Peta lokasi — ${profile.location}`}
+                className="fp-map-frame"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            ) : null}
+          </div>
+          <div className="mt-3">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Universitas+Andalas,+Limau+Manis,+Padang"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fp-arrow-link small fw-semibold text-decoration-none"
+            >
+              <span>Buka lokasi di Google Maps</span>
+              <i className="bi bi-arrow-up-right" aria-hidden="true" />
+            </a>
           </div>
         </Card.Body>
       </Card>

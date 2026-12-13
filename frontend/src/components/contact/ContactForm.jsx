@@ -58,7 +58,9 @@ export default function ContactForm({ onNotifyToast }) {
   const alertRef = useRef(null);
 
   const errors = useMemo(() => validateFields(values), [values]);
-  const isFormValid = Object.keys(errors).length === 0;
+  const remainingCount = Object.keys(errors).length;
+  const isFormValid = remainingCount === 0;
+  const hasAnyTouched = Object.values(touched).some(Boolean);
 
   useEffect(() => {
     if (alertState && alertRef.current) {
@@ -169,6 +171,25 @@ export default function ContactForm({ onNotifyToast }) {
     }
   };
 
+  const handleFormKeyDown = (e) => {
+    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && !isFormValid) {
+      e.preventDefault();
+      setTouched({
+        name: true,
+        email: true,
+        phone: true,
+        subject: true,
+        message: true,
+        agreeTerms: true,
+      });
+      setAlertState({
+        variant: 'danger',
+        title: 'Validasi Belum Lengkap',
+        message: 'Mohon periksa kembali kolom yang ditandai merah sebelum mengirim pesan.',
+      });
+    }
+  };
+
   return (
     <Card className="fp-card">
       <Card.Body className="p-4 p-md-5">
@@ -187,7 +208,7 @@ export default function ContactForm({ onNotifyToast }) {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.28, ease: EASE_SMOOTH }}
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
             >
               <Alert
                 variant={alertState.variant}
@@ -204,7 +225,7 @@ export default function ContactForm({ onNotifyToast }) {
           ) : null}
         </AnimatePresence>
 
-        <Form noValidate onSubmit={handleSubmit}>
+        <Form noValidate onSubmit={handleSubmit} onKeyDown={handleFormKeyDown}>
           {/* Field honeypot tersembunyi untuk menyaring spam bot */}
           <div className="fp-hp-field" aria-hidden="true">
             <label htmlFor="contact-website">Website</label>
@@ -229,6 +250,7 @@ export default function ContactForm({ onNotifyToast }) {
                   type="text"
                   name="name"
                   placeholder="Masukkan nama Anda"
+                  autoComplete="name"
                   value={values.name}
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -250,6 +272,7 @@ export default function ContactForm({ onNotifyToast }) {
                   type="email"
                   name="email"
                   placeholder="nama@domain.com"
+                  autoComplete="email"
                   value={values.email}
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -271,6 +294,7 @@ export default function ContactForm({ onNotifyToast }) {
                   type="tel"
                   name="phone"
                   placeholder="+62 812-xxxx-xxxx"
+                  autoComplete="tel"
                   value={values.phone}
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -363,7 +387,7 @@ export default function ContactForm({ onNotifyToast }) {
               </Form.Group>
             </Col>
 
-            <Col xs={12} className="pt-2">
+            <Col xs={12} className="pt-2 d-flex flex-wrap align-items-center gap-3">
               <Button
                 type="submit"
                 variant="primary"
@@ -382,6 +406,11 @@ export default function ContactForm({ onNotifyToast }) {
                   </>
                 )}
               </Button>
+              {hasAnyTouched && !isFormValid ? (
+                <span className="small fp-text-muted">
+                  {remainingCount} kolom wajib belum lengkap
+                </span>
+              ) : null}
             </Col>
           </Row>
         </Form>

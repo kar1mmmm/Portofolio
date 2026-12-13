@@ -1,10 +1,8 @@
 import { Col, Container, Row } from 'react-bootstrap';
-import { motion } from 'motion/react';
 import Layout from '../components/layout/Layout';
 import ProfileIntro from '../components/about/ProfileIntro';
 import JourneyAccordion from '../components/about/JourneyAccordion';
 import SkillsSection from '../components/about/SkillsSection';
-import { EASE_SMOOTH, StaggerGroup, StaggerItem } from '../components/motion/MotionPrimitives';
 import { useSiteContent } from '../lib/SiteContentContext';
 
 export default function AboutPage() {
@@ -16,47 +14,34 @@ export default function AboutPage() {
         <Container>
           <Row className="align-items-center gy-4">
             <Col lg={8}>
-              <StaggerGroup immediate stagger={0.07}>
-                <StaggerItem>
-                  <p className="fp-section-eyebrow mb-2">Tentang Saya</p>
-                </StaggerItem>
-                <StaggerItem>
-                  <h1 id="about-page-heading" className="fp-page-title mb-3">
-                    Latar Belakang, Perjalanan &amp; Keahlian
-                  </h1>
-                </StaggerItem>
-                <StaggerItem>
-                  <p className="fp-text-muted mb-0">
-                    Ringkasan jujur mengenai pendidikan di Universitas Andalas, pengalaman
-                    komunitas, serta teknologi yang saya gunakan dalam proyek nyata.
-                  </p>
-                </StaggerItem>
-              </StaggerGroup>
+              <p className="fp-section-eyebrow mb-2">Tentang Saya</p>
+              <h1 id="about-page-heading" className="fp-page-title mb-3">
+                Latar Belakang, Perjalanan &amp; Keahlian
+              </h1>
+              <p className="fp-text-muted mb-0">
+                Ringkasan jujur mengenai pendidikan di Universitas Andalas, pengalaman komunitas,
+                serta teknologi yang saya gunakan dalam proyek nyata.
+              </p>
             </Col>
             <Col lg={4}>
-              <motion.div
-                className="fp-page-summary"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.14, ease: EASE_SMOOTH }}
-              >
-                <div className="fp-summary-row">
-                  <span className="fp-text-muted">Kampus &amp; Prodi</span>
-                  <span className="fw-semibold text-end">{profile.campus}</span>
+              <div className="fp-header-metrics">
+                <div className="fp-header-metric">
+                  <div className="fp-header-metric-label">Kampus &amp; Prodi</div>
+                  <div className="fp-header-metric-value">{profile.campus}</div>
                 </div>
-                <div className="fp-summary-row">
-                  <span className="fp-text-muted">Angkatan</span>
-                  <span className="fw-semibold text-end">{profile.cohort}</span>
+                <div className="fp-header-metric">
+                  <div className="fp-header-metric-label">Angkatan</div>
+                  <div className="fp-header-metric-value">{profile.cohort}</div>
                 </div>
-                <div className="fp-summary-row">
-                  <span className="fp-text-muted">NIM</span>
-                  <span className="fp-mono fw-semibold text-end">{profile.nim}</span>
+                <div className="fp-header-metric">
+                  <div className="fp-header-metric-label">NIM</div>
+                  <div className="fp-header-metric-value fp-mono">{profile.nim}</div>
                 </div>
-                <div className="fp-summary-row">
-                  <span className="fp-text-muted">Domisili</span>
-                  <span className="fw-semibold text-end">{profile.location}</span>
+                <div className="fp-header-metric">
+                  <div className="fp-header-metric-label">Domisili</div>
+                  <div className="fp-header-metric-value">{profile.location}</div>
                 </div>
-              </motion.div>
+              </div>
             </Col>
           </Row>
         </Container>

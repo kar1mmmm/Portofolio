@@ -552,8 +552,7 @@ export default function ProjectsManager({ csrfToken, onNotify, onUnauthorized })
                   <img
                     src={form.thumbnailUrl}
                     alt={form.thumbnailAlt || 'Pratinjau'}
-                    style={{ maxHeight: '110px' }}
-                    className="rounded border"
+                    className="rounded border fp-admin-thumb-preview"
                   />
                 </Col>
               ) : null}

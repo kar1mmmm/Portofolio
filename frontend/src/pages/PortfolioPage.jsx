@@ -1,37 +1,95 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Alert, Col, Container, Row, Spinner, Toast, ToastContainer } from 'react-bootstrap';
-import { motion } from 'motion/react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Button, Col, Container, Row, Spinner, Toast, ToastContainer } from 'react-bootstrap';
 import Layout from '../components/layout/Layout';
 import CategoryTabs from '../components/portfolio/CategoryTabs';
 import ProjectGrid from '../components/portfolio/ProjectGrid';
 import ProjectModal from '../components/portfolio/ProjectModal';
-import { EASE_SMOOTH, StaggerGroup, StaggerItem } from '../components/motion/MotionPrimitives';
 import { fetchProjectDetail, fetchProjects } from '../lib/api';
-import { fallbackCategories, fallbackProjects } from '../data/fallbackProjects';
+import {
+  fallbackCategories,
+  fallbackProjects,
+  normalizeProjectMedia,
+} from '../data/fallbackProjects';
+
+function getInitialPortfolioQuery() {
+  if (typeof window === 'undefined') return { category: 'all', projectSlug: '' };
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('category') || 'all';
+  const validCategory =
+    cat === 'all' || fallbackCategories.some((c) => c.slug === cat) ? cat : 'all';
+  return {
+    category: validCategory,
+    projectSlug: params.get('project') || '',
+  };
+}
 
 export default function PortfolioPage() {
+  const initialQuery = useMemo(() => getInitialPortfolioQuery(), []);
   const [projects, setProjects] = useState(fallbackProjects);
   const [categories, setCategories] = useState(fallbackCategories);
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCategory, setActiveCategory] = useState(initialQuery.category);
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const [loadingList, setLoadingList] = useState(true);
   const [usingFallback, setUsingFallback] = useState(false);
 
   const [selectedProject, setSelectedProject] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [loadingDetail, setLoadingDetail] = useState(false);
+  const deepLinkOpenedRef = useRef(false);
 
-  const [toastState, setToastState] = useState({ show: false, title: '', message: '' });
+  const [toastState, setToastState] = useState({
+    show: false,
+    variant: 'success',
+    title: '',
+    message: '',
+  });
+
+  const handleOpenDetail = useCallback(
+    async (projectSummary, fallbackMode = usingFallback) => {
+      const localFallback = fallbackProjects.find((item) => item.slug === projectSummary.slug);
+      setSelectedProject(localFallback || projectSummary);
+      setModalOpen(true);
+
+      if (fallbackMode) return;
+
+      setLoadingDetail(true);
+      try {
+        const res = await fetchProjectDetail(projectSummary.slug);
+        if (res.data) {
+          const normalized = normalizeProjectMedia(res.data);
+          const merged = {
+            ...normalized,
+            images:
+              normalized.images && normalized.images.length > 1
+                ? normalized.images
+                : localFallback?.images || normalized.images,
+          };
+          setSelectedProject(merged);
+        }
+      } catch {
+        if (localFallback) setSelectedProject(localFallback);
+      } finally {
+        setLoadingDetail(false);
+      }
+    },
+    [usingFallback]
+  );
 
   useEffect(() => {
     let active = true;
 
     async function loadAllProjects() {
       setLoadingList(true);
+      let loadedProjects = fallbackProjects;
+      let isFallback = false;
+
       try {
         const res = await fetchProjects({ limit: 50 });
         if (!active) return;
         if (Array.isArray(res.data) && res.data.length > 0) {
-          setProjects(res.data);
+          const normalized = res.data.map(normalizeProjectMedia);
+          loadedProjects = normalized;
+          setProjects(normalized);
           if (Array.isArray(res.meta?.categories) && res.meta.categories.length > 0) {
             setCategories(res.meta.categories);
           }
@@ -39,9 +97,19 @@ export default function PortfolioPage() {
         }
       } catch {
         if (!active) return;
+        isFallback = true;
         setUsingFallback(true);
       } finally {
-        if (active) setLoadingList(false);
+        if (active) {
+          setLoadingList(false);
+          if (initialQuery.projectSlug && !deepLinkOpenedRef.current) {
+            const target = loadedProjects.find((p) => p.slug === initialQuery.projectSlug);
+            if (target) {
+              deepLinkOpenedRef.current = true;
+              handleOpenDetail(target, isFallback);
+            }
+          }
+        }
       }
     }
 
@@ -49,38 +117,18 @@ export default function PortfolioPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialQuery.projectSlug, handleOpenDetail]);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === 'all') return projects;
     return projects.filter((p) => p.category?.slug === activeCategory);
   }, [projects, activeCategory]);
 
-  const handleOpenDetail = async (projectSummary) => {
-    const localFallback = fallbackProjects.find((item) => item.slug === projectSummary.slug);
-    setSelectedProject(localFallback || projectSummary);
-    setModalOpen(true);
+  const isCuratedMode = activeCategory === 'all' && !showAllProjects && filteredProjects.length > 7;
+  const displayedProjects = isCuratedMode ? filteredProjects.slice(0, 7) : filteredProjects;
 
-    if (usingFallback) return;
-
-    setLoadingDetail(true);
-    try {
-      const res = await fetchProjectDetail(projectSummary.slug);
-      if (res.data) {
-        const merged = {
-          ...res.data,
-          images:
-            res.data.images && res.data.images.length > 1
-              ? res.data.images
-              : localFallback?.images || res.data.images,
-        };
-        setSelectedProject(merged);
-      }
-    } catch {
-      if (localFallback) setSelectedProject(localFallback);
-    } finally {
-      setLoadingDetail(false);
-    }
+  const handleSelectCategory = (key) => {
+    setActiveCategory(key || 'all');
   };
 
   const handleCopyRepo = async (url, title) => {
@@ -88,15 +136,19 @@ export default function PortfolioPage() {
       await navigator.clipboard.writeText(url);
       setToastState({
         show: true,
+        variant: 'success',
         title: 'Tautan Disalin',
         message: `URL repositori ${title} telah disalin ke clipboard.`,
       });
+      return true;
     } catch {
       setToastState({
         show: true,
+        variant: 'danger',
         title: 'Gagal Menyalin',
         message: 'Browser membatasi akses clipboard. Buka tautan GitHub secara langsung.',
       });
+      return false;
     }
   };
 
@@ -106,38 +158,25 @@ export default function PortfolioPage() {
         <Container>
           <Row className="align-items-center gy-4">
             <Col lg={8}>
-              <StaggerGroup immediate stagger={0.07}>
-                <StaggerItem>
-                  <p className="fp-section-eyebrow mb-2">Karya &amp; Repositori</p>
-                </StaggerItem>
-                <StaggerItem>
-                  <h1 id="portfolio-heading" className="fp-page-title mb-3">
-                    Portofolio Proyek ({projects.length})
-                  </h1>
-                </StaggerItem>
-                <StaggerItem>
-                  <p className="fp-text-muted mb-0">
-                    Repositori orisinal &amp; kolaborasi utama dari akun GitHub{' '}
-                    <span className="fp-mono">@kar1mmmm</span>. Gunakan tab kategori untuk menyaring
-                    dan klik kartu proyek untuk melihat rinciannya.
-                  </p>
-                </StaggerItem>
-              </StaggerGroup>
+              <p className="fp-section-eyebrow mb-2">Karya &amp; Repositori</p>
+              <h1 id="portfolio-heading" className="fp-page-title mb-3">
+                Portofolio Proyek ({projects.length})
+              </h1>
+              <p className="fp-text-muted mb-0">
+                Repositori orisinal &amp; kolaborasi utama dari akun GitHub{' '}
+                <span className="fp-mono">@kar1mmmm</span>. Saring menurut kategori atau klik kartu
+                proyek untuk melihat rinciannya.
+              </p>
             </Col>
             <Col lg={4}>
-              <motion.div
-                className="fp-page-summary"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.14, ease: EASE_SMOOTH }}
-              >
+              <div className="fp-header-metrics">
                 {categories.map((cat) => (
-                  <div key={cat.slug} className="fp-summary-row">
-                    <span className="fp-text-muted">{cat.name}</span>
-                    <span className="fp-mono fw-semibold">{cat.count} proyek</span>
+                  <div key={cat.slug} className="fp-header-metric">
+                    <div className="fp-header-metric-label">{cat.name}</div>
+                    <div className="fp-header-metric-value fp-mono">{cat.count} proyek</div>
                   </div>
                 ))}
-              </motion.div>
+              </div>
             </Col>
           </Row>
         </Container>
@@ -145,25 +184,20 @@ export default function PortfolioPage() {
 
       <section className="fp-section" aria-label="Daftar proyek portofolio">
         <Container>
-          {usingFallback ? (
-            <Alert variant="warning" className="mb-4 small d-flex align-items-center gap-2">
-              <i className="bi bi-info-circle" aria-hidden="true" />
-              <span>
-                Server API lokal tidak terdeteksi — menampilkan data cadangan lokal ({projects.length} repositori
-                nyata). Jalankan server backend untuk mengambil data langsung dari MySQL.
-              </span>
-            </Alert>
-          ) : null}
-
           <div className="fp-filter-bar">
             <CategoryTabs
               categories={categories}
               activeCategory={activeCategory}
               totalCount={projects.length}
-              onSelect={setActiveCategory}
+              onSelect={handleSelectCategory}
             />
-            <div className="small fp-mono fp-text-muted">
-              Menampilkan {filteredProjects.length} dari {projects.length} proyek
+            <div className="small fp-mono fp-text-muted d-flex flex-wrap align-items-center gap-2">
+              <span>
+                Menampilkan {displayedProjects.length} dari {filteredProjects.length} proyek
+              </span>
+              {usingFallback ? (
+                <span role="status">· {projects.length} repo lokal</span>
+              ) : null}
             </div>
           </div>
 
@@ -173,11 +207,33 @@ export default function PortfolioPage() {
               <span className="fp-text-muted">Memuat daftar proyek...</span>
             </div>
           ) : (
-            <ProjectGrid
-              projects={filteredProjects}
-              onOpenDetail={handleOpenDetail}
-              featureFirst={activeCategory === 'all'}
-            />
+            <>
+              <ProjectGrid
+                projects={displayedProjects}
+                onOpenDetail={handleOpenDetail}
+                featureFirst={activeCategory === 'all'}
+              />
+
+              {activeCategory === 'all' && filteredProjects.length > 7 ? (
+                <div className="mt-5 pt-2 d-flex justify-content-center">
+                  <Button
+                    type="button"
+                    variant="outline-secondary"
+                    onClick={() => setShowAllProjects((prev) => !prev)}
+                  >
+                    <i
+                      className={`bi ${showAllProjects ? 'bi-chevron-up' : 'bi-chevron-down'}`}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {showAllProjects
+                        ? 'Tampilkan 7 Proyek Pilihan'
+                        : `Tampilkan Semua ${filteredProjects.length} Proyek (+${filteredProjects.length - 7} repositori lainnya)`}
+                    </span>
+                  </Button>
+                </div>
+              ) : null}
+            </>
           )}
         </Container>
       </section>
@@ -198,7 +254,14 @@ export default function PortfolioPage() {
           autohide
         >
           <Toast.Header>
-            <i className="bi bi-check-circle fp-accent-text me-2" aria-hidden="true" />
+            <i
+              className={`bi ${
+                toastState.variant === 'success'
+                  ? 'bi-check-circle text-success'
+                  : 'bi-exclamation-triangle text-danger'
+              } me-2`}
+              aria-hidden="true"
+            />
             <strong className="me-auto">{toastState.title}</strong>
           </Toast.Header>
           <Toast.Body className="small">{toastState.message}</Toast.Body>

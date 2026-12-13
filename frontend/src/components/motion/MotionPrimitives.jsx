@@ -27,14 +27,14 @@ export function ScrollProgressBar() {
   return <motion.div className="fp-scroll-progress" style={{ scaleX }} aria-hidden="true" />;
 }
 
-export function Reveal({ children, className = '', delay = 0, y = 18 }) {
+export function Reveal({ children, className = '', delay = 0, y = 12 }) {
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.45, delay, ease: EASE_SMOOTH }}
+      transition={{ duration: 0.32, delay, ease: EASE_SMOOTH }}
     >
       {children}
     </motion.div>
@@ -43,24 +43,24 @@ export function Reveal({ children, className = '', delay = 0, y = 18 }) {
 
 const staggerContainerVariants = {
   hidden: {},
-  visible: (stagger = 0.065) => ({
+  visible: (stagger = 0.04) => ({
     transition: {
       staggerChildren: stagger,
-      delayChildren: 0.04,
+      delayChildren: 0.02,
     },
   }),
 };
 
 const staggerItemVariants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.42, ease: EASE_SMOOTH },
+    transition: { duration: 0.28, ease: EASE_SMOOTH },
   },
 };
 
-export function StaggerGroup({ children, className = '', stagger = 0.065, immediate = false }) {
+export function StaggerGroup({ children, className = '', stagger = 0.04, immediate = false }) {
   if (immediate) {
     return (
       <motion.div
@@ -138,7 +138,7 @@ export function AnimatedCounter({ value }) {
     }
 
     let frameId = 0;
-    const duration = 620;
+    const duration = 320;
     const startTime = performance.now();
 
     const tick = (now) => {

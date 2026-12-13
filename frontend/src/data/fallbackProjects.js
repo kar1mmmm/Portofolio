@@ -21,8 +21,8 @@ export const fallbackProjects = [
     featured: true,
     repoUrl: 'https://github.com/Zarnnonly/corallink',
     liveUrl: 'https://corallink.web.id/',
-    thumbnailUrl: '/images/projects/corallink.svg',
-    thumbnailAlt: 'Ilustrasi platform web konservasi terumbu karang CoralLink',
+    thumbnailUrl: '/images/projects/corallink.webp',
+    thumbnailAlt: 'Tangkapan layar platform web konservasi terumbu karang CoralLink',
     techStack: ['React 19', 'Vite 8', 'React Router 7', 'REST API', 'oxlint'],
     highlights: [
       'Kontributor utama frontend dengan 45 commit pada repositori kolaborasi Zarnnonly/corallink',
@@ -34,15 +34,15 @@ export const fallbackProjects = [
     images: [
       {
         id: 17,
-        url: '/images/projects/corallink.svg',
-        alt: 'Tampilan platform pendanaan konservasi terumbu karang CoralLink',
+        url: '/images/projects/corallink.webp',
+        alt: 'Tangkapan layar beranda platform konservasi terumbu karang CoralLink',
         caption: 'Platform web CoralLink live di corallink.web.id dengan katalog restorasi dan analisis AI',
         sortOrder: 1,
       },
       {
         id: 117,
-        url: '/images/projects/corallink-dashboard.svg',
-        alt: 'Ringkasan modul frontend yang dikerjakan di CoralLink',
+        url: '/images/projects/corallink-dashboard.webp',
+        alt: 'Tangkapan layar halaman aksi dan donasi restorasi CoralLink',
         caption: 'Kontribusi utama frontend: tampilan admin kustom, dark mode, validasi, dan audit performa',
         sortOrder: 2,
       },
@@ -61,8 +61,8 @@ export const fallbackProjects = [
     featured: true,
     repoUrl: 'https://github.com/kar1mmmm/NexusCore',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/nexuscore.svg',
-    thumbnailAlt: 'Ilustrasi arsitektur modular NexusCore API',
+    thumbnailUrl: '/images/projects/nexuscore.webp',
+    thumbnailAlt: 'Tangkapan layar kode modular entry point NexusCore API',
     techStack: ['Node.js', 'Express 5', 'MySQL', 'mysql2', 'bcrypt', 'JWT', 'dotenv'],
     highlights: [
       'Pemisahan routing dan logika bisnis secara modular dengan prinsip DRY',
@@ -74,15 +74,15 @@ export const fallbackProjects = [
     images: [
       {
         id: 1,
-        url: '/images/projects/nexuscore.svg',
-        alt: 'Diagram arsitektur REST API NexusCore',
+        url: '/images/projects/nexuscore.webp',
+        alt: 'Tangkapan layar file index.js REST API NexusCore',
         caption: 'Alur modular routing, middleware keamanan, dan koneksi MySQL',
         sortOrder: 1,
       },
       {
         id: 101,
-        url: '/images/projects/nexuscore-flow.svg',
-        alt: 'Pipeline middleware dan keamanan NexusCore API',
+        url: '/images/projects/nexuscore-flow.webp',
+        alt: 'Tangkapan layar middleware JWT dan error handler NexusCore API',
         caption: 'Pemisahan Request Logger, JWT Guard, Controller, dan MySQL Connection Pool',
         sortOrder: 2,
       },
@@ -101,8 +101,8 @@ export const fallbackProjects = [
     featured: true,
     repoUrl: 'https://github.com/kar1mmmm/TheRealAnnaKav',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/therealannakav.svg',
-    thumbnailAlt: 'Ilustrasi antarmuka desktop Electron.js TheRealAnnaKav',
+    thumbnailUrl: '/images/projects/therealannakav.webp',
+    thumbnailAlt: 'Tangkapan layar antarmuka desktop Electron.js TheRealAnnaKav',
     techStack: ['Electron.js', 'JavaScript', 'HTML5', 'CSS3', 'IPC Integration'],
     highlights: [
       'Merancang dan membangun antarmuka desktop (GUI) menggunakan Electron.js',
@@ -114,15 +114,15 @@ export const fallbackProjects = [
     images: [
       {
         id: 2,
-        url: '/images/projects/therealannakav.svg',
-        alt: 'Antarmuka desktop Electron.js TheRealAnnaKav',
+        url: '/images/projects/therealannakav.webp',
+        alt: 'Tangkapan layar modul DFS File Scanner Electron.js TheRealAnnaKav',
         caption: 'Pengembangan GUI desktop Electron.js yang terhubung ke mesin pemindai C rekan kolaborator',
         sortOrder: 1,
       },
       {
         id: 102,
-        url: '/images/projects/therealannakav-engine.svg',
-        alt: 'Alur integrasi Electron.js GUI dengan mesin pemindai TheRealAnnaKav',
+        url: '/images/projects/therealannakav-engine.webp',
+        alt: 'Tangkapan layar inspector Dynamic Hashmap pada GUI TheRealAnnaKav',
         caption: 'Komunikasi antarmuka desktop Electron.js dengan proses pemindaian dan tampilan hasil',
         sortOrder: 2,
       },
@@ -141,8 +141,8 @@ export const fallbackProjects = [
     featured: true,
     repoUrl: 'https://github.com/kar1mmmm/resep-kuliner',
     liveUrl: 'https://resep-kuliner-eight.vercel.app',
-    thumbnailUrl: '/images/projects/resep-kuliner.svg',
-    thumbnailAlt: 'Ilustrasi antarmuka katalog ResepKuliner',
+    thumbnailUrl: '/images/projects/resep-kuliner.webp',
+    thumbnailAlt: 'Tangkapan layar antarmuka beranda katalog ResepKuliner',
     techStack: ['React', 'Bootstrap 5', 'React Router', 'Context API', 'Vite'],
     highlights: [
       'Proyek Capstone Frontend Web Programming UKM Neo Telemetri Unand 2026',
@@ -154,15 +154,15 @@ export const fallbackProjects = [
     images: [
       {
         id: 3,
-        url: '/images/projects/resep-kuliner.svg',
-        alt: 'Tampilan katalog resep dan filter ResepKuliner',
+        url: '/images/projects/resep-kuliner.webp',
+        alt: 'Tangkapan layar halaman utama web ResepKuliner',
         caption: 'Katalog resep masakan responsif berbasis React dan Bootstrap 5',
         sortOrder: 1,
       },
       {
         id: 103,
-        url: '/images/projects/resep-kuliner-ui.svg',
-        alt: 'Arsitektur state dan proteksi rute ResepKuliner',
+        url: '/images/projects/resep-kuliner-ui.webp',
+        alt: 'Tangkapan layar halaman daftar dan filter resep ResepKuliner',
         caption: 'Manajemen autentikasi Context API, protected route, dan CRUD resep',
         sortOrder: 2,
       },
@@ -181,8 +181,8 @@ export const fallbackProjects = [
     featured: true,
     repoUrl: 'https://github.com/kar1mmmm/telco-customer-churn-prediction',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/telco-churn.svg',
-    thumbnailAlt: 'Ilustrasi pipeline Machine Learning Telco Customer Churn Prediction',
+    thumbnailUrl: '/images/projects/telco-churn.webp',
+    thumbnailAlt: 'Tangkapan layar dashboard pengujian model Telco Customer Churn Prediction',
     techStack: ['Python', 'Scikit-learn', 'FastAPI', 'Streamlit', 'Pandas'],
     highlights: [
       'Feature engineering khusus (AvgMonthlySpend, tenure_group, TotalServices)',
@@ -194,8 +194,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 4,
-        url: '/images/projects/telco-churn.svg',
-        alt: 'Ringkasan metrik evaluasi model Telco Customer Churn',
+        url: '/images/projects/telco-churn.webp',
+        alt: 'Tangkapan layar hasil prediksi dan kontribusi fitur Telco Customer Churn',
         caption: 'Pipeline preprocessing, cross-validation, dan deployment FastAPI/Streamlit',
         sortOrder: 1,
       },
@@ -214,8 +214,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/anifetch',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/anifetch.svg',
-    thumbnailAlt: 'Ilustrasi tampilan terminal AniFetch v2.0.0',
+    thumbnailUrl: '/images/projects/anifetch.webp',
+    thumbnailAlt: 'Tangkapan layar output terminal asli AniFetch v2.0.0',
     techStack: ['Node.js 18+', 'JavaScript', 'CLI', 'ANSI Output', 'REST API'],
     highlights: [
       'Zero-dependency murni menggunakan fetch bawaan Node.js 18+',
@@ -227,8 +227,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 5,
-        url: '/images/projects/anifetch.svg',
-        alt: 'Antarmuka CLI AniFetch di terminal',
+        url: '/images/projects/anifetch.webp',
+        alt: 'Tangkapan layar antarmuka CLI AniFetch di terminal',
         caption: 'Pencarian dan eksplorasi katalog anime langsung dari command line',
         sortOrder: 1,
       },
@@ -247,8 +247,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/github-cli',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/github-cli.svg',
-    thumbnailAlt: 'Ilustrasi output terminal GitHub CLI Analyzer',
+    thumbnailUrl: '/images/projects/github-cli.webp',
+    thumbnailAlt: 'Tangkapan layar output terminal GitHub CLI Analyzer',
     techStack: ['Node.js 18+', 'JavaScript', 'GitHub REST API', 'Async/Await'],
     highlights: [
       'Ringan tanpa pustaka pihak ketiga menggunakan Node.js built-in fetch',
@@ -259,8 +259,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 6,
-        url: '/images/projects/github-cli.svg',
-        alt: 'Ringkasan profil GitHub di terminal',
+        url: '/images/projects/github-cli.webp',
+        alt: 'Tangkapan layar ringkasan profil GitHub di terminal',
         caption: 'Analisis cepat akun dan repositori GitHub melalui terminal',
         sortOrder: 1,
       },
@@ -279,8 +279,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/University',
     liveUrl: 'https://university-blond-nine.vercel.app',
-    thumbnailUrl: '/images/projects/university.svg',
-    thumbnailAlt: 'Ilustrasi portal PTN INFO dengan fitur PWA',
+    thumbnailUrl: '/images/projects/university.webp',
+    thumbnailAlt: 'Tangkapan layar portal direktori kampus PTN INFO',
     techStack: ['HTML5', 'CSS3', 'Vanilla JavaScript', 'PWA', 'Service Worker'],
     highlights: [
       'Render dinamis daftar PTN dari data.json dengan pencarian real-time',
@@ -292,8 +292,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 7,
-        url: '/images/projects/university.svg',
-        alt: 'Antarmuka portal PTN INFO',
+        url: '/images/projects/university.webp',
+        alt: 'Tangkapan layar antarmuka portal PTN INFO',
         caption: 'Direktori kampus PTN Indonesia dengan dukungan mode offline PWA',
         sortOrder: 1,
       },
@@ -312,8 +312,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/Simple-RSA-Encryption',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/simple-rsa.svg',
-    thumbnailAlt: 'Ilustrasi alur enkripsi teks Simple RSA Encryption',
+    thumbnailUrl: '/images/projects/simple-rsa.webp',
+    thumbnailAlt: 'Tangkapan layar kode Java Simple RSA Encryption',
     techStack: ['Java', 'Kriptografi RSA', 'Modular Arithmetic'],
     highlights: [
       'Implementasi proses enkripsi modular C = M^7 mod 26 di Java',
@@ -324,8 +324,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 8,
-        url: '/images/projects/simple-rsa.svg',
-        alt: 'Alur konversi plaintext ke ciphertext RSA',
+        url: '/images/projects/simple-rsa.webp',
+        alt: 'Tangkapan layar kode HamdiProgramCouple.java Simple RSA Encryption',
         caption: 'Proses filter karakter dan enkripsi modular berbasis Java',
         sortOrder: 1,
       },
@@ -344,8 +344,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/Emoji-Cipher',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/emoji-cipher.svg',
-    thumbnailAlt: 'Ilustrasi aplikasi enkripsi dan dekripsi Emoji Cipher',
+    thumbnailUrl: '/images/projects/emoji-cipher.webp',
+    thumbnailAlt: 'Tangkapan layar aplikasi web enkripsi dan dekripsi Emoji Cipher',
     techStack: ['HTML5', 'CSS3', 'JavaScript', 'Clipboard API'],
     highlights: [
       'Konversi dua arah: enkripsi teks ke emoji dan dekripsi emoji ke teks',
@@ -356,8 +356,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 9,
-        url: '/images/projects/emoji-cipher.svg',
-        alt: 'Tampilan konversi sandi Emoji Cipher',
+        url: '/images/projects/emoji-cipher.webp',
+        alt: 'Tangkapan layar antarmuka konversi sandi Emoji Cipher',
         caption: 'Enkripsi dan dekripsi substitusi teks berbasis web',
         sortOrder: 1,
       },
@@ -376,8 +376,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/Body-Mass-Index',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/bmi-calculator.svg',
-    thumbnailAlt: 'Ilustrasi antarmuka kalkulator BMI standar WHO',
+    thumbnailUrl: '/images/projects/bmi-calculator.webp',
+    thumbnailAlt: 'Tangkapan layar antarmuka web kalkulator BMI standar WHO',
     techStack: ['HTML5', 'CSS3', 'JavaScript'],
     highlights: [
       'Perhitungan otomatis Indeks Massa Tubuh dari input berat (kg) dan tinggi (cm)',
@@ -388,8 +388,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 10,
-        url: '/images/projects/bmi-calculator.svg',
-        alt: 'Kalkulator Body Mass Index berbasis web',
+        url: '/images/projects/bmi-calculator.webp',
+        alt: 'Tangkapan layar hasil hitung Kalkulator Body Mass Index',
         caption: 'Perhitungan dan klasifikasi kategori BMI standar WHO',
         sortOrder: 1,
       },
@@ -408,8 +408,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/PrakPBO_C_2511532029',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/java-oop.svg',
-    thumbnailAlt: 'Ilustrasi modul Praktikum PBO Java',
+    thumbnailUrl: '/images/projects/java-oop.webp',
+    thumbnailAlt: 'Tangkapan layar kode Java Praktikum PBO Kelas C',
     techStack: ['Java', 'OOP', 'Git'],
     highlights: [
       'Dokumentasi terstruktur praktikum PBO Semester 3 Universitas Andalas',
@@ -419,8 +419,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 11,
-        url: '/images/projects/java-oop.svg',
-        alt: 'Struktur modul Praktikum PBO',
+        url: '/images/projects/java-oop.webp',
+        alt: 'Tangkapan layar file Main.java Praktikum PBO',
         caption: 'Implementasi paradigma Pemrograman Berorientasi Objek di Java',
         sortOrder: 1,
       },
@@ -439,8 +439,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/PrakSD2026_A_2511532029',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/java-ds.svg',
-    thumbnailAlt: 'Ilustrasi struktur data Praktikum Struktur Data Java',
+    thumbnailUrl: '/images/projects/java-ds.webp',
+    thumbnailAlt: 'Tangkapan layar kode Java Praktikum Struktur Data',
     techStack: ['Java', 'Struktur Data', 'Algoritma'],
     highlights: [
       'Implementasi struktur data dasar dalam bahasa Java untuk praktikum Kelas A',
@@ -450,8 +450,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 12,
-        url: '/images/projects/java-ds.svg',
-        alt: 'Visualisasi Praktikum Struktur Data 2026',
+        url: '/images/projects/java-ds.webp',
+        alt: 'Tangkapan layar kode Single Linked List Praktikum Struktur Data 2026',
         caption: 'Latihan dan implementasi struktur data berbasis Java',
         sortOrder: 1,
       },
@@ -470,8 +470,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/2025_prakalpro_C_2511532029',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/java-alpro.svg',
-    thumbnailAlt: 'Ilustrasi Praktikum Algoritma dan Pemrograman Java',
+    thumbnailUrl: '/images/projects/java-alpro.webp',
+    thumbnailAlt: 'Tangkapan layar kode Java Praktikum Algoritma dan Pemrograman',
     techStack: ['Java', 'Algoritma Dasar', 'Logika Pemrograman'],
     highlights: [
       'Dokumentasi progres pembelajaran pemrograman dasar semester awal',
@@ -481,8 +481,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 13,
-        url: '/images/projects/java-alpro.svg',
-        alt: 'Arsip Praktikum Algoritma dan Pemrograman',
+        url: '/images/projects/java-alpro.webp',
+        alt: 'Tangkapan layar kode nested loop Praktikum Algoritma dan Pemrograman',
         caption: 'Fondasi logika pemrograman Java semester awal',
         sortOrder: 1,
       },
@@ -501,8 +501,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/tugas_frontend',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/metro-frontend.svg',
-    thumbnailAlt: 'Ilustrasi proyek kelas Frontend Metro Institute Season 2',
+    thumbnailUrl: '/images/projects/metro-frontend.webp',
+    thumbnailAlt: 'Tangkapan layar kode JavaScript kelas Frontend Metro Institute Season 2',
     techStack: ['JavaScript', 'HTML5', 'Git Branching', 'Pull Request'],
     highlights: [
       'Alur kerja kolaboratif menggunakan branch per tugas dan Pull Request',
@@ -512,8 +512,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 14,
-        url: '/images/projects/metro-frontend.svg',
-        alt: 'Alur kerja Proyek Frontend Metro Institute',
+        url: '/images/projects/metro-frontend.webp',
+        alt: 'Tangkapan layar struktur file dan logika.js Metro Institute S2',
         caption: 'Pengembangan frontend bertahap dengan disiplin Git workflow',
         sortOrder: 1,
       },
@@ -532,8 +532,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/Tugas2-Neo-Telemetri',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/neo-react.svg',
-    thumbnailAlt: 'Ilustrasi proyek React UKM Neo Telemetri',
+    thumbnailUrl: '/images/projects/neo-react.webp',
+    thumbnailAlt: 'Tangkapan layar aplikasi Task Manager React 19 UKM Neo Telemetri',
     techStack: ['React 19', 'Vite', 'JavaScript', 'ESLint'],
     highlights: [
       'Transisi dari HTML/CSS statis ke pengembangan berbasis komponen React',
@@ -543,8 +543,8 @@ export const fallbackProjects = [
     images: [
       {
         id: 15,
-        url: '/images/projects/neo-react.svg',
-        alt: 'Latihan React UKM Neo Telemetri',
+        url: '/images/projects/neo-react.webp',
+        alt: 'Tangkapan layar aplikasi React 19 Task Manager UKM Neo Telemetri',
         caption: 'Eksplorasi komponen React dan tooling Vite',
         sortOrder: 1,
       },
@@ -563,8 +563,8 @@ export const fallbackProjects = [
     featured: false,
     repoUrl: 'https://github.com/kar1mmmm/Tugas-Neo-Telemetri',
     liveUrl: null,
-    thumbnailUrl: '/images/projects/neo-css.svg',
-    thumbnailAlt: 'Ilustrasi latihan HTML dan CSS UKM Neo Telemetri',
+    thumbnailUrl: '/images/projects/neo-css.webp',
+    thumbnailAlt: 'Tangkapan layar halaman web HTML dan CSS UKM Neo Telemetri',
     techStack: ['HTML5', 'CSS3'],
     highlights: [
       'Fondasi layouting dan styling halaman web di UKM Neo Telemetri Unand',
@@ -574,11 +574,29 @@ export const fallbackProjects = [
     images: [
       {
         id: 16,
-        url: '/images/projects/neo-css.svg',
-        alt: 'Latihan styling web UKM Neo Telemetri',
+        url: '/images/projects/neo-css.webp',
+        alt: 'Tangkapan layar latihan interaktif HTML dan CSS UKM Neo Telemetri',
         caption: 'Implementasi dasar struktur HTML dan styling CSS',
         sortOrder: 1,
       },
     ],
   },
 ];
+
+function toWebpProjectUrl(url) {
+  return typeof url === 'string'
+    ? url.replace(/^(\/images\/projects\/[^/]+)\.svg$/i, '$1.webp')
+    : url;
+}
+
+/** Mengonversi path gambar SVG lama pada respons API ke tangkapan layar WebP terbaru. */
+export function normalizeProjectMedia(project) {
+  if (!project || typeof project !== 'object') return project;
+  return {
+    ...project,
+    thumbnailUrl: toWebpProjectUrl(project.thumbnailUrl),
+    images: Array.isArray(project.images)
+      ? project.images.map((img) => ({ ...img, url: toWebpProjectUrl(img.url) }))
+      : project.images,
+  };
+}

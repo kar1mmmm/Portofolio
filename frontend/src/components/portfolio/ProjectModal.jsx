@@ -1,12 +1,54 @@
+import { useEffect, useRef, useState } from 'react';
 import { Badge, Button, Carousel, Modal, Spinner } from 'react-bootstrap';
 
 export default function ProjectModal({ project, loading, show, onHide, onCopyRepo }) {
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [copyStatus, setCopyStatus] = useState('idle');
+  const copyTimerRef = useRef(null);
+
   const images =
     project?.images && project.images.length > 0
       ? project.images
       : project
         ? [{ id: 0, url: project.thumbnailUrl, alt: project.thumbnailAlt, caption: null }]
         : [];
+
+  useEffect(() => {
+    setSlideIndex(0);
+    setCopyStatus('idle');
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+  }, [project?.slug, show]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handlePrevSlide = () => {
+    if (images.length <= 1) return;
+    setSlideIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const handleNextSlide = () => {
+    if (images.length <= 1) return;
+    setSlideIndex((prev) => (prev + 1) % images.length);
+  };
+
+  const handleCopyClick = async () => {
+    if (!project?.repoUrl) return;
+    const ok = await onCopyRepo(project.repoUrl, project.title);
+    setCopyStatus(ok ? 'copied' : 'error');
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => {
+      setCopyStatus('idle');
+    }, 1800);
+  };
+
+  const activeCaption = images[slideIndex]?.caption;
 
   return (
     <Modal show={show} onHide={onHide} size="lg" centered aria-labelledby="project-detail-title">
@@ -35,22 +77,57 @@ export default function ProjectModal({ project, loading, show, onHide, onCopyRep
         ) : project ? (
           <>
             {images.length > 1 ? (
-              <Carousel className="fp-carousel mb-4" indicators controls>
-                {images.map((img) => (
-                  <Carousel.Item key={img.id || img.url}>
-                    <img
-                      src={img.url}
-                      alt={img.alt}
-                      width="800"
-                      height="450"
-                      className="img-fluid fp-modal-media w-100"
-                    />
-                    {img.caption ? (
-                      <p className="small fp-text-muted text-center mt-2 mb-0">{img.caption}</p>
+              <div className="mb-4">
+                <div className="fp-carousel">
+                  <Carousel
+                    activeIndex={slideIndex}
+                    onSelect={setSlideIndex}
+                    interval={null}
+                    indicators={false}
+                    controls={false}
+                  >
+                    {images.map((img) => (
+                      <Carousel.Item key={img.id || img.url}>
+                        <img
+                          src={img.url}
+                          alt={img.alt}
+                          width="800"
+                          height="450"
+                          loading="eager"
+                          className="img-fluid fp-modal-media w-100"
+                        />
+                      </Carousel.Item>
+                    ))}
+                  </Carousel>
+                </div>
+
+                <div className="fp-modal-carousel-bar">
+                  <button
+                    type="button"
+                    className="fp-modal-nav-btn flex-shrink-0"
+                    onClick={handlePrevSlide}
+                    aria-label="Gambar proyek sebelumnya"
+                  >
+                    <i className="bi bi-chevron-left" aria-hidden="true" />
+                  </button>
+                  <div className="text-center px-2">
+                    <div className="fp-mono small fw-semibold fp-accent-text">
+                      0{slideIndex + 1} / 0{images.length}
+                    </div>
+                    {activeCaption ? (
+                      <div className="small fp-text-muted">{activeCaption}</div>
                     ) : null}
-                  </Carousel.Item>
-                ))}
-              </Carousel>
+                  </div>
+                  <button
+                    type="button"
+                    className="fp-modal-nav-btn flex-shrink-0"
+                    onClick={handleNextSlide}
+                    aria-label="Gambar proyek berikutnya"
+                  >
+                    <i className="bi bi-chevron-right" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
             ) : images[0] ? (
               <figure className="mb-4">
                 <img
@@ -58,6 +135,7 @@ export default function ProjectModal({ project, loading, show, onHide, onCopyRep
                   alt={images[0].alt}
                   width="800"
                   height="450"
+                  loading="eager"
                   className="img-fluid fp-modal-media w-100"
                 />
                 {images[0].caption ? (
@@ -131,10 +209,25 @@ export default function ProjectModal({ project, loading, show, onHide, onCopyRep
                 type="button"
                 variant="outline-secondary"
                 size="sm"
-                onClick={() => onCopyRepo(project.repoUrl, project.title)}
+                className="fp-copy-btn"
+                onClick={handleCopyClick}
               >
-                <i className="bi bi-clipboard me-2" aria-hidden="true" />
-                Salin Tautan
+                {copyStatus === 'copied' ? (
+                  <>
+                    <i className="bi bi-check2 me-2 text-success" aria-hidden="true" />
+                    <span>Tautan Tersalin</span>
+                  </>
+                ) : copyStatus === 'error' ? (
+                  <>
+                    <i className="bi bi-exclamation-circle me-2 text-danger" aria-hidden="true" />
+                    <span>Gagal Menyalin</span>
+                  </>
+                ) : (
+                  <>
+                    <i className="bi bi-clipboard me-2" aria-hidden="true" />
+                    <span>Salin Tautan</span>
+                  </>
+                )}
               </Button>
             </>
           ) : null}

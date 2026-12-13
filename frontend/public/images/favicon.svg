@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="12" fill="#0F6CBD"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', Inter, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5">AK</text>
+  <style>
+    .bg { fill: #111113; }
+    .ring { stroke: rgba(255, 255, 255, 0.16); }
+    .fg { fill: #FAFAFA; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #F4F4F5; }
+      .ring { stroke: rgba(24, 24, 27, 0.18); }
+      .fg { fill: #0A0A0B; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="12"/>
+  <rect class="ring" x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke-width="1.5"/>
+  <text class="fg" x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Inter, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5">AK</text>
 </svg>

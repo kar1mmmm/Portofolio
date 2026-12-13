@@ -222,8 +222,7 @@ export default function SkillsEditor({ csrfToken, onNotify, onUnauthorized }) {
                           size="sm"
                           min={0}
                           max={100}
-                          style={{ width: '72px' }}
-                          className="fp-mono"
+                          className="fp-mono fp-admin-level-input"
                           value={skill.level}
                           onChange={(e) => updateSkill(gi, si, 'level', Number(e.target.value))}
                           required
@@ -252,7 +251,7 @@ export default function SkillsEditor({ csrfToken, onNotify, onUnauthorized }) {
                       />
                     </Col>
                     <Col xs={12}>
-                      <ProgressBar now={Number(skill.level) || 0} style={{ height: '6px' }} />
+                      <ProgressBar now={Number(skill.level) || 0} className="fp-admin-progress-sm" />
                     </Col>
                   </Row>
                 </div>

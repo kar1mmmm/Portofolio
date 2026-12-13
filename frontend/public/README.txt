@@ -11,25 +11,27 @@ GitHub         : https://github.com/kar1mmmm
 Website portofolio profesional dan responsif yang dibangun menggunakan Bootstrap 5
 dan react-bootstrap di atas arsitektur Vite Multi-Page + React (JavaScript),
 terhubung ke REST API backend berbasis Node.js, Express 5, Prisma ORM, dan MySQL.
-Sistem desain mengacu pada prinsip Fluent 2 dengan palet Fluent Slate Blue dan
-dukungan Light + Dark mode toggle.
+Sistem desain mengacu pada pendekatan Monochrome Craft (alabaster di Light Mode
+dan obsidian di Dark Mode) dengan dukungan Light + Dark mode toggle.
 
 2. STRUKTUR HALAMAN & FILE UTAMA
-- frontend/index.html        : Halaman Utama (Navbar fixed-top, Hero, Features Grid
-                               4 kolom, Highlight Carousel 4 proyek unggulan, Footer)
+- frontend/index.html        : Halaman Utama (Navbar fixed-top, Hero + Work Stage
+                               interaktif, Highlight Carousel 5 proyek unggulan,
+                               Features Grid 4 kolom, Bento indeks karya, Footer)
 - frontend/about.html        : Halaman Tentang (Breadcrumb, Personal Info + Visi/Misi,
                                Accordion/Timeline Pendidikan–Pengalaman–Pencapaian,
                                Skills dengan Progress Bar & Tooltip)
 - frontend/portofolio.html   : Halaman Portofolio (Breadcrumb, Tabs Filter Kategori,
-                               Grid 16 proyek nyata dari GitHub @kar1mmmm dengan Badge,
-                               Modal Detail lengkap, Toast notifikasi)
+                               Inset Gallery Mat & grid 17 proyek nyata dari GitHub
+                               @kar1mmmm, Modal Detail lengkap, Toast notifikasi)
 - frontend/kontak.html       : Halaman Kontak (Breadcrumb, Form tervalidasi client-side
                                & server-side, tombol Submit disabled hingga valid,
                                Alert Success/Error/Warning, Toast, Informasi Kontak,
                                dan Google Maps embed Universitas Andalas)
 - frontend/css/custom.css    : Kustomisasi desain berbasis CSS variables (--bs-* &
                                token warna/spasi/tipografi Light & Dark mode)
-- frontend/public/images/    : Aset gambar (favicon, profil, dan 16 cover SVG proyek)
+- frontend/public/images/    : Aset gambar (favicon monokrom, mark teknis profil.svg,
+                               21 screenshot .webp otentik + 17 cover SVG proyek)
 - backend/                   : REST API Express + Prisma ORM + MySQL dengan Helmet,
                                CORS allowlist, Zod .strict(), Rate Limiting, Honeypot,
                                dan Global Error Handler
@@ -66,5 +68,5 @@ B. Frontend (Vite Multi-Page + React + Bootstrap 5)
       npm run preview
 
 Catatan: Apabila server backend belum dijalankan, halaman Home dan Portofolio tetap
-menampilkan data cadangan lokal (16 repositori asli) disertai pemberitahuan ramah
+menampilkan data cadangan lokal (17 repositori asli) disertai pemberitahuan ramah
 sehingga tampilan tetap dapat didemonstrasikan tanpa error.

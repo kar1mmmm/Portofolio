@@ -1,5 +1,6 @@
 import { Badge, Button, Card, Row } from 'react-bootstrap';
 import { AnimatePresence, motion } from 'motion/react';
+import { getMediaChromeLabel } from '../../lib/projectMedia';
 import { EASE_SMOOTH } from '../motion/MotionPrimitives';
 
 export default function ProjectGrid({ projects, onOpenDetail, featureFirst = false }) {
@@ -17,36 +18,53 @@ export default function ProjectGrid({ projects, onOpenDetail, featureFirst = fal
       <AnimatePresence mode="popLayout">
         {projects.map((project, index) => {
           const isFeatured = featureFirst && index === 0;
+          let colClass = 'col-12 col-md-6 col-lg-4';
+          if (isFeatured) {
+            colClass = 'col-12';
+          } else if (
+            (!featureFirst && projects.length === 4) ||
+            (featureFirst && projects.length === 17 && index >= 1 && index <= 4)
+          ) {
+            colClass = 'col-12 col-md-6';
+          }
           return (
             <motion.div
               key={project.slug}
               layout
-              initial={{ opacity: 0, y: 14, scale: 0.97 }}
+              initial={{ opacity: 0, y: 12, scale: 0.98 }}
               animate={{
                 opacity: 1,
                 y: 0,
                 scale: 1,
                 transition: {
-                  duration: 0.3,
-                  delay: Math.min(index * 0.025, 0.18),
+                  duration: 0.24,
+                  delay: Math.min(index * 0.02, 0.12),
                   ease: EASE_SMOOTH,
                 },
               }}
               exit={{
                 opacity: 0,
-                scale: 0.96,
-                transition: { duration: 0.16, ease: EASE_SMOOTH },
+                scale: 0.97,
+                transition: { duration: 0.14, ease: EASE_SMOOTH },
               }}
               transition={{
-                layout: { duration: 0.28, ease: EASE_SMOOTH },
+                layout: { duration: 0.24, ease: EASE_SMOOTH },
               }}
-              className={isFeatured ? 'col-12 col-lg-8' : 'col-12 col-md-6 col-lg-4'}
+              className={colClass}
             >
               <Card
-                className={`fp-card fp-card-interactive h-100${isFeatured ? ' fp-card-feature' : ''}`}
+                className={`fp-card fp-card-interactive h-100${isFeatured ? ' fp-showcase-card' : ''}`}
               >
-                <div className="fp-project-thumb-wrap">
-                  <div className="fp-project-thumb-frame">
+                <div className="fp-project-mat">
+                  <div className="fp-project-viewport">
+                    <div className="fp-viewport-bar">
+                      <div className="fp-viewport-dots" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                      <span className="text-truncate min-w-0">{getMediaChromeLabel(project)}</span>
+                    </div>
                     <img
                       src={project.thumbnailUrl}
                       alt={project.thumbnailAlt}
@@ -56,25 +74,6 @@ export default function ProjectGrid({ projects, onOpenDetail, featureFirst = fal
                       className="fp-project-thumb"
                     />
                   </div>
-                  {isFeatured && (project.role || (project.highlights && project.highlights.length > 0)) ? (
-                    <div className="fp-feature-caption d-none d-lg-block">
-                      {project.role ? (
-                        <div className="fp-mono fp-accent-text small fw-semibold mb-2">
-                          {project.role}
-                        </div>
-                      ) : null}
-                      {Array.isArray(project.highlights) && project.highlights.length > 0 ? (
-                        <ul className="list-unstyled small fp-text-muted mb-0 d-flex flex-column gap-1">
-                          {project.highlights.slice(0, 2).map((point) => (
-                            <li key={point} className="d-flex align-items-baseline gap-2">
-                              <i className="bi bi-check2 fp-accent-text flex-shrink-0" aria-hidden="true" />
-                              <span>{point}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </div>
-                  ) : null}
                 </div>
                 <Card.Body className="d-flex flex-column p-4">
                   <div className="d-flex justify-content-between align-items-center gap-2 mb-2">
@@ -88,17 +87,44 @@ export default function ProjectGrid({ projects, onOpenDetail, featureFirst = fal
                     {project.title}
                   </Card.Title>
 
-                  <Card.Text className="fp-text-muted small flex-grow-1 mb-3">
+                  {isFeatured && project.role ? (
+                    <div className="fp-mono fp-accent-text small fw-semibold mb-2">
+                      {project.role}
+                    </div>
+                  ) : null}
+
+                  <Card.Text
+                    className={`fp-text-muted small flex-grow-1 mb-3${
+                      isFeatured ? '' : ' fp-line-clamp-2'
+                    }`}
+                  >
                     {project.shortDescription}
                   </Card.Text>
 
-                  <div className="d-flex flex-wrap gap-1">
-                    {(project.techStack || []).slice(0, isFeatured ? 5 : 3).map((tech) => (
-                      <span key={tech} className="fp-badge-stack">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                  {isFeatured && Array.isArray(project.highlights) && project.highlights.length > 0 ? (
+                    <ul className="list-unstyled small fp-text-muted mb-3 d-flex flex-column gap-1">
+                      {project.highlights.slice(0, 2).map((point) => (
+                        <li key={point} className="d-flex align-items-baseline gap-2">
+                          <i className="bi bi-check2 fp-accent-text flex-shrink-0" aria-hidden="true" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+
+                  {isFeatured ? (
+                    <div className="d-flex flex-wrap gap-1">
+                      {(project.techStack || []).slice(0, 5).map((tech) => (
+                        <span key={tech} className="fp-badge-stack">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="fp-mono small fp-text-muted">
+                      {(project.techStack || []).slice(0, 3).join(' · ')}
+                    </div>
+                  )}
 
                   <div className="d-flex justify-content-between align-items-center gap-2 mt-4 pt-3 border-top">
                     <Button

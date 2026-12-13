@@ -35,7 +35,7 @@ export default function AdminLogin({ onSuccess, sessionNotice, theme, onToggleTh
 
   return (
     <div className="min-vh-100 d-flex flex-column justify-content-center py-5 fp-admin-login-bg">
-      <Container style={{ maxWidth: '440px' }}>
+      <Container className="fp-admin-login-container">
         <div className="d-flex justify-content-between align-items-center mb-4">
           <a href="index.html" className="fp-brand text-decoration-none">
             <span className="fp-brand-mark" aria-hidden="false">

@@ -1,201 +1,223 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button, Col, Container, Row } from 'react-bootstrap';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { useSiteContent } from '../../lib/SiteContentContext';
-import {
-  AnimatedCounter,
-  EASE_SMOOTH,
-  SPRING_PILL,
-  StaggerGroup,
-  StaggerItem,
-} from '../motion/MotionPrimitives';
+import { handleTablistKeyDown } from '../../lib/tablistKeyboard';
+import { AnimatedCounter, SPRING_PILL } from '../motion/MotionPrimitives';
 
-const SNAPSHOT_TABS = [
-  { id: 'live', label: 'Aplikasi Web Live' },
-  { id: 'systems', label: 'Sistem & Backend' },
+const STAGE_SPECS = [
+  {
+    slug: 'corallink',
+    tabLabel: 'CoralLink',
+    fallbackAddress: 'corallink.web.id',
+  },
+  {
+    slug: 'therealannakav',
+    tabLabel: 'AnnaKav GUI',
+    fallbackAddress: 'kar1mmmm/TheRealAnnaKav',
+  },
+  {
+    slug: 'nexuscore',
+    tabLabel: 'NexusCore',
+    fallbackAddress: 'kar1mmmm/NexusCore',
+  },
 ];
 
-export default function HeroSection({ totalProjects = 17, totalCategories = 4, allProjects = [] }) {
+function formatProjectAddress(project, fallbackAddress) {
+  if (project?.liveUrl) {
+    return project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  }
+  if (project?.repoUrl) {
+    return project.repoUrl.replace(/^https?:\/\/github\.com\//, '');
+  }
+  return fallbackAddress;
+}
+
+export default function HeroSection({ totalProjects = 17, allProjects = [] }) {
   const { profile } = useSiteContent();
-  const [activeTab, setActiveTab] = useState('live');
+  const [stageIndex, setStageIndex] = useState(0);
+  const stageTabRefs = useRef([]);
+
   const githubSocial = (profile.socials || []).find((s) => s.label?.toLowerCase() === 'github');
   const githubUrl = githubSocial?.url || 'https://github.com/kar1mmmm';
   const githubHandle = githubSocial?.handle || '@kar1mmmm';
-
   const liveBuilds = allProjects.filter((p) => Boolean(p.liveUrl));
-  const systemBuilds = allProjects
-    .filter((p) => p.category?.slug === 'backend-keamanan')
-    .slice(0, 3);
 
-  const visibleItems = activeTab === 'live' ? liveBuilds.slice(0, 3) : systemBuilds;
+  const stageItems = STAGE_SPECS.map((spec, idx) => {
+    const matched =
+      allProjects.find((p) => p.slug === spec.slug) ||
+      allProjects[idx] || {
+        slug: spec.slug,
+        title: spec.tabLabel,
+        thumbnailUrl: `/images/projects/${spec.slug}.webp`,
+        thumbnailAlt: `Tangkapan layar ${spec.tabLabel}`,
+        repoUrl: githubUrl,
+        techStack: ['React', 'Node.js'],
+      };
+    return {
+      ...matched,
+      tabLabel: spec.tabLabel,
+      addressLabel: formatProjectAddress(matched, spec.fallbackAddress),
+    };
+  });
+
+  const activeStage = stageItems[stageIndex] || stageItems[0];
+  const externalUrl = activeStage.liveUrl || activeStage.repoUrl || githubUrl;
+  const externalLabel = activeStage.liveUrl ? 'Live Site' : 'Repositori';
+  const externalIcon = activeStage.liveUrl ? 'bi-box-arrow-up-right' : 'bi-github';
 
   return (
     <section className="fp-hero fp-band" aria-labelledby="hero-heading">
       <Container>
         <Row className="align-items-center gy-5">
-          <Col lg={7}>
-            <StaggerGroup immediate stagger={0.07}>
-              <StaggerItem>
-                <div className="fp-eyebrow-pill mb-4">
-                  <i className="bi bi-code-slash" aria-hidden="true" />
-                  <span>{profile.campus}</span>
+          <Col lg={6}>
+            <div className="fp-hero-identity mb-3">
+              <span className="fp-status-dot" aria-hidden="true" />
+              <span>{profile.fullName}</span>
+              <span aria-hidden="true">·</span>
+              <span className="fp-hero-meta">{githubHandle}</span>
+            </div>
+
+            <h1 id="hero-heading" className="fp-display mb-3">
+              Merancang antarmuka web, REST API, dan sistem keamanan.
+            </h1>
+
+            <p className="fp-text-lead mb-4">{profile.tagline}</p>
+
+            <div className="d-flex flex-wrap align-items-center gap-3">
+              <Button href="portofolio.html" variant="primary">
+                <i className="bi bi-grid-1x2" aria-hidden="true" />
+                <span>Lihat {totalProjects} Karya</span>
+              </Button>
+              <Button href="kontak.html" variant="outline-secondary">
+                <i className="bi bi-envelope" aria-hidden="true" />
+                <span>Hubungi Saya</span>
+              </Button>
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fp-arrow-link small fw-semibold text-decoration-none px-1 d-inline-flex align-items-center"
+              >
+                <i className="bi bi-github" aria-hidden="true" />
+                <span>GitHub</span>
+                <i className="bi bi-arrow-up-right" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="fp-hero-facts" aria-label="Ringkasan rekam jejak karya">
+              <div className="fp-hero-fact">
+                <div className="fp-hero-fact-value">
+                  <AnimatedCounter value={totalProjects} />
                 </div>
-              </StaggerItem>
-
-              <StaggerItem>
-                <h1 id="hero-heading" className="fp-display mb-2">
-                  {profile.fullName}
-                </h1>
-                <p className="fp-hero-role mb-3">{profile.role}</p>
-              </StaggerItem>
-
-              <StaggerItem>
-                <p className="fp-text-lead mb-4">{profile.tagline}</p>
-              </StaggerItem>
-
-              <StaggerItem>
-                <div className="d-flex flex-wrap gap-3">
-                  <Button href="portofolio.html" variant="primary">
-                    <i className="bi bi-grid-1x2" aria-hidden="true" />
-                    <span>Lihat Portofolio ({totalProjects})</span>
-                  </Button>
-                  <Button href="kontak.html" variant="outline-secondary">
-                    <i className="bi bi-envelope" aria-hidden="true" />
-                    <span>Hubungi Saya</span>
-                  </Button>
-                  <a
-                    href={githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline-secondary"
-                  >
-                    <i className="bi bi-github" aria-hidden="true" />
-                    <span>GitHub {githubHandle}</span>
-                  </a>
+                <div className="fp-hero-fact-label">Repositori Publik</div>
+              </div>
+              <div className="fp-hero-fact">
+                <div className="fp-hero-fact-value">
+                  <AnimatedCounter value={45} />
                 </div>
-              </StaggerItem>
-
-              <StaggerItem>
-                <div className="fp-hero-facts" aria-label="Ringkasan profil dan karya">
-                  <div className="fp-hero-fact">
-                    <div className="fp-hero-fact-value">
-                      <AnimatedCounter value={totalProjects} />
-                    </div>
-                    <div className="fp-hero-fact-label">Repositori Publik</div>
-                  </div>
-                  <div className="fp-hero-fact">
-                    <div className="fp-hero-fact-value">
-                      <AnimatedCounter value={totalCategories} />
-                    </div>
-                    <div className="fp-hero-fact-label">Kategori Proyek</div>
-                  </div>
-                  <div className="fp-hero-fact">
-                    <div className="fp-hero-fact-value">
-                      <AnimatedCounter value={liveBuilds.length || 3} />
-                    </div>
-                    <div className="fp-hero-fact-label">Aplikasi Web Live</div>
-                  </div>
-                  <div className="fp-hero-fact">
-                    <div className="fp-hero-fact-value">Sem. 3</div>
-                    <div className="fp-hero-fact-label">{profile.location}</div>
-                  </div>
+                <div className="fp-hero-fact-label">Commit di CoralLink</div>
+              </div>
+              <div className="fp-hero-fact">
+                <div className="fp-hero-fact-value">
+                  <AnimatedCounter value={liveBuilds.length || 3} />
                 </div>
-              </StaggerItem>
-            </StaggerGroup>
+                <div className="fp-hero-fact-label">Aplikasi Web Live</div>
+              </div>
+            </div>
           </Col>
 
-          <Col lg={5}>
-            <motion.aside
-              className="fp-hero-card"
-              aria-label="Ringkasan proyek aktif dan profil teknis"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.16, ease: EASE_SMOOTH }}
-            >
-              <div className="fp-hero-card-top">
-                <span className="fp-mono small fw-semibold">Akses Cepat Karya</span>
-                <span className="fp-badge-category fp-mono">{githubHandle}</span>
-              </div>
-
-              <div className="fp-hero-switcher" role="group" aria-label="Pilih kategori ringkasan">
-                {SNAPSHOT_TABS.map((tab) => {
-                  const isActive = tab.id === activeTab;
+          <Col lg={6}>
+            <div className="fp-work-stage" aria-label="Pratinjau langsung karya unggulan">
+              <div className="fp-stage-tabs" role="tablist" aria-label="Pilih pratinjau karya">
+                {stageItems.map((item, idx) => {
+                  const isActive = idx === stageIndex;
                   return (
                     <button
-                      key={tab.id}
+                      key={item.slug}
+                      ref={(el) => {
+                        stageTabRefs.current[idx] = el;
+                      }}
                       type="button"
-                      className={`fp-hero-switch-btn${isActive ? ' active' : ''}`}
-                      onClick={() => setActiveTab(tab.id)}
-                      aria-pressed={isActive}
+                      role="tab"
+                      tabIndex={isActive ? 0 : -1}
+                      aria-selected={isActive}
+                      className={`fp-stage-tab${isActive ? ' active' : ''}`}
+                      onClick={() => setStageIndex(idx)}
+                      onKeyDown={(e) =>
+                        handleTablistKeyDown(e, {
+                          index: idx,
+                          count: stageItems.length,
+                          buttonRefs: stageTabRefs,
+                          onSelect: setStageIndex,
+                        })
+                      }
                     >
                       {isActive ? (
                         <motion.span
-                          layoutId="hero-bento-pill"
-                          className="fp-hero-switch-pill"
+                          layoutId="hero-stage-pill"
+                          className="fp-stage-pill"
                           transition={SPRING_PILL}
-                          aria-hidden="true"
                         />
                       ) : null}
-                      <span>{tab.label}</span>
+                      <span className="text-truncate">{item.tabLabel}</span>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="fp-hero-card-body">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeTab}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.22, ease: EASE_SMOOTH }}
+              <div className="fp-stage-window">
+                <div className="fp-stage-chrome">
+                  <div className="fp-stage-dots" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <span className="fp-stage-address">{activeStage.addressLabel}</span>
+                  <a
+                    href={externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="fp-stage-ext"
                   >
-                    {visibleItems.map((item, idx) => {
-                      const targetUrl = activeTab === 'live' && item.liveUrl ? item.liveUrl : item.repoUrl;
-                      return (
-                        <a
-                          key={item.slug}
-                          href={targetUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="fp-hero-live-item"
-                        >
-                          <div className="d-flex align-items-baseline pe-2">
-                            <span className="fp-index fp-mono me-3 flex-shrink-0">
-                              {String(idx + 1).padStart(2, '0')}
-                            </span>
-                            <div>
-                              <div className="fw-semibold small mb-1">{item.title}</div>
-                              <div className="fp-text-muted small">
-                                {(item.techStack || []).slice(0, 3).join(' • ')}
-                              </div>
-                            </div>
-                          </div>
-                          <i
-                            className="bi bi-arrow-up-right fp-accent-text flex-shrink-0"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      );
-                    })}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                    <span>{externalLabel}</span>
+                    <i className={`bi ${externalIcon}`} aria-hidden="true" />
+                  </a>
+                </div>
 
-              <div className="fp-hero-card-foot">
-                <div className="fp-summary-row">
-                  <span className="fp-text-muted">Fokus Utama</span>
-                  <span className="fw-semibold text-end">React, Node.js, Express, MySQL</span>
+                <div className="fp-stage-viewport">
+                  {stageItems.map((item, idx) => (
+                    <img
+                      key={item.slug}
+                      src={item.thumbnailUrl}
+                      alt={item.thumbnailAlt}
+                      width="800"
+                      height="450"
+                      loading="eager"
+                      decoding="async"
+                      className={`fp-stage-frame${idx === stageIndex ? ' is-active' : ''}`}
+                    />
+                  ))}
                 </div>
-                <div className="fp-summary-row">
-                  <span className="fp-text-muted">Target Karier</span>
-                  <span className="fw-semibold text-end">
-                    {profile.careerTarget} &rarr; CTO
-                  </span>
+
+                <div className="fp-stage-footer">
+                  <div className="d-flex flex-wrap gap-1">
+                    {(activeStage.techStack || []).slice(0, 3).map((tech) => (
+                      <span key={tech} className="fp-stage-chip">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href={`portofolio.html?project=${encodeURIComponent(activeStage.slug)}`}
+                    className="fp-stage-case-link fp-arrow-link"
+                  >
+                    <span>Detail Karya</span>
+                    <i className="bi bi-arrow-right" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
-            </motion.aside>
+            </div>
           </Col>
         </Row>
       </Container>

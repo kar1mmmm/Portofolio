@@ -77,10 +77,10 @@ export default function SiteFooter() {
           </p>
           <div className="d-flex flex-wrap align-items-center gap-3">
             <span className="fp-mono">NIM {profile.nim} • Universitas Andalas</span>
-            <a href="admin.html" className="fp-footer-link">
+            {/* <a href="admin.html" className="fp-footer-link">
               <i className="bi bi-sliders me-1" aria-hidden="true" />
               CMS Admin
-            </a>
+            </a> */}
           </div>
         </div>
       </Container>
