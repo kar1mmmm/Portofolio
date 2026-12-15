@@ -3,7 +3,7 @@ export const profileData = {
   shortName: 'Abdul Karim',
   monogram: 'AK',
   role: 'Software Developer & Mahasiswa Informatika',
-  campus: 'S1 Informatika — Universitas Andalas',
+  campus: 'S1 Informatika, Universitas Andalas',
   nim: '2511532029',
   cohort: 'Angkatan 2025 (Semester 3 Aktif)',
   location: 'Padang, Sumatera Barat, Indonesia',
@@ -12,18 +12,16 @@ export const profileData = {
   phone: 'Belum dipublikasikan (hubungi via email)',
   careerTarget: 'Software Developer',
   longTermTarget: 'Chief Technology Officer (CTO)',
-  avatarUrl: '/images/profile.svg',
+  avatarUrl: '/images/profile.jpeg',
   avatarAlt: 'Identitas profil Abdul Karim Algazali',
   tagline:
-    'Mahasiswa S1 Informatika Universitas Andalas yang membangun aplikasi web responsif, REST API backend dengan Node.js & MySQL, serta perangkat keamanan dan utilitas CLI.',
-  aboutSummary:
-    'Saya Abdul Karim Algazali, mahasiswa aktif Semester 3 Program Studi S1 Informatika di Universitas Andalas (Angkatan 2025) yang berdomisili di Padang, Sumatera Barat. Fokus utama pengembangan saya berada pada ekosistem JavaScript (React dan Node.js), basis data relasional SQL, serta eksplorasi keamanan aplikasi, kriptografi dasar, dan pengembangan antarmuka desktop.',
+    'Mahasiswa S1 Informatika Universitas Andalas (Angkatan 2025). Fokus di pengembangan web memakai React, Node.js, dan SQL, mulai dari proyek kolaborasi tim hingga utilitas CLI.',
   vision:
-    'Menjadi Software Developer yang merancang perangkat lunak andal, aman, dan terstruktur dengan baik, serta terus bertumbuh menuju peran kepemimpinan teknis sebagai Chief Technology Officer (CTO).',
+    'Menjadi Software Developer yang menulis perangkat lunak yang rapi, aman, dan bisa diandalkan, dengan target jangka panjang melangkah ke peran teknis strategis sebagai Chief Technology Officer (CTO).',
   missions: [
-    'Memperkuat fondasi algoritma, struktur data, pemrograman berorientasi objek, dan arsitektur backend.',
-    'Menerapkan prinsip keamanan aplikasi secara disiplin — mulai dari validasi input, hashing kredensial, hingga penanganan galat yang aman.',
-    'Membangun rekam jejak karya nyata yang terbuka dan dapat diverifikasi melalui repositori GitHub serta komunitas teknologi kampus.',
+    'Memperkuat dasar algoritma, struktur data, pemrograman berorientasi objek, dan arsitektur backend.',
+    'Membiasakan struktur kode web yang bersih sejak awal, mulai dari validasi input, autentikasi pengguna, sampai penanganan error yang terukur.',
+    'Membangun portofolio kode yang terbuka dan bisa dicek langsung lewat GitHub serta kegiatan komunitas kampus.',
   ],
   socials: [
     {
@@ -61,39 +59,39 @@ export const focusAreas = [
     icon: 'bi-hdd-network',
     title: 'Backend & REST API',
     description:
-      'Membangun layanan API modular dengan Node.js, Express, MySQL/Prisma, validasi skema ketat, dan Global Error Handler.',
-    proof: 'Terverifikasi di NexusCore API',
+      'Membuat REST API modular dengan Node.js, Express, dan MySQL/Prisma, lengkap dengan validasi input dan penanganan error terpusat.',
+    proof: 'NexusCore API',
   },
   {
     id: 'frontend-web',
     icon: 'bi-window-sidebar',
-    title: 'Frontend Responsif',
+    title: 'Frontend Web',
     description:
-      'Merancang antarmuka web modern dan aksesibel memakai React, Bootstrap 5, manajemen state terstruktur, dan dukungan PWA.',
-    proof: 'Terverifikasi di CoralLink, ResepKuliner & PTN INFO',
+      'Membangun antarmuka web responsif memakai React, Bootstrap 5, manajemen state yang rapi, dan dukungan offline PWA.',
+    proof: 'CoralLink, ResepKuliner & PTN INFO',
   },
   {
     id: 'security-systems',
     icon: 'bi-shield-lock',
-    title: 'Keamanan & Aplikasi Desktop',
+    title: 'Autentikasi & Desktop GUI',
     description:
-      'Menerapkan autentikasi aman (bcrypt & JWT), dasar kriptografi RSA, serta merancang antarmuka desktop Electron.js untuk alat pemindai file kolaboratif.',
-    proof: 'Terverifikasi di NexusCore, Simple-RSA & TheRealAnnaKav',
+      'Menerapkan autentikasi pengguna berbasis JWT & bcrypt, membangun antarmuka desktop Electron.js, serta eksperimen enkripsi dasar.',
+    proof: 'NexusCore, Simple-RSA & TheRealAnnaKav',
   },
   {
     id: 'cli-ml',
     icon: 'bi-terminal',
-    title: 'CLI & Pipeline Data',
+    title: 'CLI & Data/ML',
     description:
-      'Membuat utilitas baris perintah Node.js tanpa dependensi eksternal serta pipeline klasifikasi Machine Learning berbasis Python.',
-    proof: 'Terverifikasi di AniFetch, GitHub CLI & Telco Churn',
+      'Menulis utilitas CLI Node.js tanpa dependensi eksternal serta pipeline klasifikasi Machine Learning memakai Python.',
+    proof: 'AniFetch, GitHub CLI & Telco Churn',
   },
 ];
 
 export const educationTimeline = [
   {
     period: '2025 – Sekarang',
-    institution: 'Universitas Andalas — Padang, Sumatera Barat',
+    institution: 'Universitas Andalas, Padang, Sumatera Barat',
     title: 'S1 Informatika, Fakultas Teknologi Informasi (Angkatan 2025)',
     details:
       'Mahasiswa aktif Semester 3 (NIM 2511532029). Menyelesaikan dan mendokumentasikan praktikum Algoritma & Pemrograman, Struktur Data, Pemrograman Berorientasi Objek (Java), serta pengembangan Desain Web.',
@@ -104,13 +102,13 @@ export const experienceTimeline = [
   {
     period: '2026',
     organization: 'Proyek Kolaborasi CoralLink (SDG 14)',
-    title: 'Kontributor Utama Frontend — CoralLink Web Platform',
+    title: 'Kontributor Utama Frontend pada CoralLink Web Platform',
     details:
       'Memimpin pengembangan antarmuka web platform konservasi & pendanaan terumbu karang CoralLink (45 commit di Zarnnonly/corallink) memakai React 19 & Vite 8: alur investor/admin, integrasi analisis karang berbasis AI, dark mode, dan optimasi aksesibilitas.',
   },
   {
     period: '2026',
-    organization: 'UKM Neo Telemetri — Universitas Andalas',
+    organization: 'UKM Neo Telemetri Universitas Andalas',
     title: 'Peserta Pelatihan & Capstone Frontend Web Programming',
     details:
       'Menyelesaikan rangkaian tugas HTML/CSS, React + Vite, hingga proyek akhir Capstone aplikasi katalog resep masakan ResepKuliner menggunakan React dan Bootstrap 5.',
@@ -152,14 +150,14 @@ export const achievementTimeline = [
   },
   {
     period: '2026',
-    title: 'Pengembangan GUI Desktop Electron.js — TheRealAnnaKav',
+    title: 'Pengembangan GUI Desktop Electron.js untuk TheRealAnnaKav',
     details:
       'Merancang dan membangun antarmuka aplikasi desktop Electron.js untuk proyek kolaborasi pemindai malware TheRealAnnaKav yang terhubung dengan mesin pemindai berbasis C milik rekan kolaborator.',
   },
 ];
 
 // edit nilai sesuai penilaian diri sendiri
-export const skillLevels = {
+const skillLevels = {
   javascript: 85,
   htmlCssBootstrap: 85,
   reactVite: 80,
@@ -242,12 +240,16 @@ export const navItems = [
   { key: 'home', label: 'Home', href: 'index.html' },
   { key: 'about', label: 'About', href: 'about.html' },
   { key: 'portfolio', label: 'Portfolio', href: 'portofolio.html' },
+  { key: 'report', label: 'Report', href: 'report.html' },
   { key: 'contact', label: 'Contact', href: 'kontak.html' },
 ];
+
+// Arsip laporan praktikum per mata praktikum & pekan (diisi melalui CMS Admin mulai semester depan)
+export const practicumReports = [];
 
 export const contactSubjects = [
   { value: 'kolaborasi', label: 'Kolaborasi Proyek' },
   { value: 'rekrutmen', label: 'Magang / Rekrutmen Software Developer' },
-  { value: 'konsultasi', label: 'Diskusi Teknis & Keamanan Web' },
+  { value: 'konsultasi', label: 'Diskusi Teknis & Pengembangan Web' },
   { value: 'lainnya', label: 'Pertanyaan Lainnya' },
 ];

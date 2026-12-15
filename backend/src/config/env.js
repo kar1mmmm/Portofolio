@@ -26,7 +26,7 @@ const envSchema = z.object({
   SESSION_TTL_SECONDS: z.coerce.number().int().min(300).max(86400).default(7200),
 });
 
-export function loadEnv(source = process.env) {
+function loadEnv(source = process.env) {
   const parsed = envSchema.safeParse(source);
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');

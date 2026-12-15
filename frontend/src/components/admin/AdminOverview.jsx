@@ -156,6 +156,10 @@ export default function AdminOverview({ onNavigate, onUnauthorized }) {
                   <i className="bi bi-bar-chart-steps me-1" aria-hidden="true" />
                   Edit Keahlian
                 </Button>
+                <Button variant="outline-secondary" size="sm" onClick={() => onNavigate('reports')}>
+                  <i className="bi bi-journal-text me-1" aria-hidden="true" />
+                  Laporan Praktikum
+                </Button>
               </div>
             </Card.Body>
           </Card>
@@ -174,6 +178,9 @@ export default function AdminOverview({ onNavigate, onUnauthorized }) {
                 </a>
                 <a href="portofolio.html" target="_blank" rel="noopener noreferrer" className="btn btn-outline-secondary btn-sm">
                   Portfolio
+                </a>
+                <a href="report.html" target="_blank" rel="noopener noreferrer" className="btn btn-outline-secondary btn-sm">
+                  Report
                 </a>
                 <a href="kontak.html" target="_blank" rel="noopener noreferrer" className="btn btn-outline-secondary btn-sm">
                   Contact

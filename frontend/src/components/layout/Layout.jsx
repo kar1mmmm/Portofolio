@@ -13,7 +13,7 @@ export default function Layout({ activePage, breadcrumbLabel, children }) {
           <SiteNavbar activePage={activePage} />
           <ScrollProgressBar />
           {breadcrumbLabel ? <PageBreadcrumb currentLabel={breadcrumbLabel} /> : null}
-          <main id="main-content" className="flex-grow-1">
+          <main id="main-content" className="flex-grow-1 fp-chassis-shell">
             {children}
           </main>
           <SiteFooter />

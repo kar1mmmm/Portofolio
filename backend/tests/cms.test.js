@@ -339,13 +339,14 @@ describe('Custom JS CMS — Auth, RBAC/CSRF, Content & CRUD API', () => {
     app = createApp({ prismaClient: mockPrisma, config: createCmsTestConfig() });
   });
 
-  it('GET /api/content mengembalikan 6 seksi konten default ketika database kosong', async () => {
+  it('GET /api/content mengembalikan 7 seksi konten default ketika database kosong', async () => {
     const res = await request(app).get('/api/content');
     assert.equal(res.status, 200);
     assert.equal(res.body.success, true);
     assert.equal(res.body.data.profile.fullName, defaultSiteContent.profile.fullName);
     assert.equal(res.body.data.focusAreas.length, defaultSiteContent.focusAreas.length);
     assert.ok(Array.isArray(res.body.data.skillGroups));
+    assert.deepEqual(res.body.data.practicumReports, []);
   });
 
   it('Autentikasi admin: login sukses dengan cookie HttpOnly, tolak kredensial salah, dan rate limit', async () => {
@@ -579,6 +580,151 @@ describe('Custom JS CMS — Auth, RBAC/CSRF, Content & CRUD API', () => {
       .set('X-CSRF-Token', csrfToken)
       .send({ data: {} });
     assert.equal(badKey.status, 422);
+  });
+
+  it('CMS Laporan Praktikum: simpan struktur bertingkat, sembunyikan draft di publik, dan tolak input berbahaya', async () => {
+    const { cookie, csrfToken } = await loginAsAdmin(app);
+
+    const payload = [
+      {
+        id: 'praktikum-a',
+        name: 'Praktikum A — Basis Data',
+        courseCode: 'IF2104',
+        semester: 'Semester 4 — Genap 2026/2027',
+        description: 'Laporan praktikum perancangan ERD dan SQL.',
+        published: true,
+        weeks: [
+          {
+            id: 'praktikum-a-pekan-1',
+            weekNumber: 1,
+            title: 'Pekan 1 — Pengenalan DDL & DML',
+            date: '2027-02-15',
+            fileType: 'PDF',
+            fileUrl: '/reports/praktikum-a/pekan-01.pdf',
+            repoUrl: 'https://github.com/kar1mmmm/prak-basdat',
+            summary: 'Membuat skema tabel relasional dan query dasar.',
+            published: true,
+          },
+          {
+            id: 'praktikum-a-pekan-2',
+            weekNumber: 2,
+            title: 'Pekan 2 — Draft Normalisasi',
+            date: '',
+            fileType: 'Google Drive',
+            fileUrl: '',
+            repoUrl: '',
+            summary: '',
+            published: false,
+          },
+        ],
+      },
+      {
+        id: 'praktikum-b-draft',
+        name: 'Praktikum B — Jaringan Komputer',
+        courseCode: '',
+        semester: '',
+        description: '',
+        published: false,
+        weeks: [],
+      },
+    ];
+
+    const putRes = await request(app)
+      .put('/api/admin/content/practicumReports')
+      .set('Cookie', cookie)
+      .set('X-CSRF-Token', csrfToken)
+      .send({ data: payload });
+    assert.equal(putRes.status, 200);
+    assert.equal(putRes.body.data.key, 'practicumReports');
+    assert.equal(putRes.body.data.data.length, 2);
+
+    // Endpoint admin mengembalikan semua praktikum & pekan termasuk draft
+    const adminContent = await request(app).get('/api/admin/content').set('Cookie', cookie);
+    assert.equal(adminContent.status, 200);
+    assert.equal(adminContent.body.data.practicumReports.length, 2);
+    assert.equal(adminContent.body.data.practicumReports[0].weeks.length, 2);
+
+    // Endpoint publik hanya mengembalikan praktikum & pekan berstatus published: true
+    const publicContent = await request(app).get('/api/content');
+    assert.equal(publicContent.status, 200);
+    assert.equal(publicContent.body.data.practicumReports.length, 1);
+    assert.equal(publicContent.body.data.practicumReports[0].id, 'praktikum-a');
+    assert.equal(publicContent.body.data.practicumReports[0].weeks.length, 1);
+    assert.equal(publicContent.body.data.practicumReports[0].weeks[0].id, 'praktikum-a-pekan-1');
+
+    // Tolak URL berbahaya (javascript: & path traversal)
+    const badFileUrl = await request(app)
+      .put('/api/admin/content/practicumReports')
+      .set('Cookie', cookie)
+      .set('X-CSRF-Token', csrfToken)
+      .send({
+        data: [
+          {
+            ...payload[0],
+            weeks: [{ ...payload[0].weeks[0], fileUrl: 'javascript:alert(1)' }],
+          },
+        ],
+      });
+    assert.equal(badFileUrl.status, 422);
+
+    const traversalUrl = await request(app)
+      .put('/api/admin/content/practicumReports')
+      .set('Cookie', cookie)
+      .set('X-CSRF-Token', csrfToken)
+      .send({
+        data: [
+          {
+            ...payload[0],
+            weeks: [{ ...payload[0].weeks[0], fileUrl: '/reports/../../etc/passwd' }],
+          },
+        ],
+      });
+    assert.equal(traversalUrl.status, 422);
+
+    // Tolak ID praktikum duplikat, tanggal kalender tidak valid, dan field asing (.strict())
+    const dupId = await request(app)
+      .put('/api/admin/content/practicumReports')
+      .set('Cookie', cookie)
+      .set('X-CSRF-Token', csrfToken)
+      .send({
+        data: [
+          { ...payload[0], weeks: [] },
+          { ...payload[0], name: 'Duplikat', weeks: [] },
+        ],
+      });
+    assert.equal(dupId.status, 422);
+
+    const invalidDate = await request(app)
+      .put('/api/admin/content/practicumReports')
+      .set('Cookie', cookie)
+      .set('X-CSRF-Token', csrfToken)
+      .send({
+        data: [
+          {
+            ...payload[0],
+            weeks: [{ ...payload[0].weeks[0], date: '2027-02-31' }],
+          },
+        ],
+      });
+    assert.equal(invalidDate.status, 422);
+
+    const extraField = await request(app)
+      .put('/api/admin/content/practicumReports')
+      .set('Cookie', cookie)
+      .set('X-CSRF-Token', csrfToken)
+      .send({
+        data: [{ ...payload[0], unexpectedField: true }],
+      });
+    assert.equal(extraField.status, 422);
+
+    // Mengosongkan kembali ke [] harus tetap valid
+    const resetEmpty = await request(app)
+      .put('/api/admin/content/practicumReports')
+      .set('Cookie', cookie)
+      .set('X-CSRF-Token', csrfToken)
+      .send({ data: [] });
+    assert.equal(resetEmpty.status, 200);
+    assert.deepEqual(resetEmpty.body.data.data, []);
   });
 
   it('Inbox Pesan Kontak: list aman tanpa ipHash, ubah status baca, dan hapus pesan', async () => {

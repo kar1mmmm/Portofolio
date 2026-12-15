@@ -1,6 +1,5 @@
 import { Accordion, Col, Container, Row } from 'react-bootstrap';
 import { useSiteContent } from '../../lib/SiteContentContext';
-import { Reveal } from '../motion/MotionPrimitives';
 
 export default function JourneyAccordion() {
   const { educationTimeline, experienceTimeline, achievementTimeline } = useSiteContent();
@@ -11,17 +10,15 @@ export default function JourneyAccordion() {
         <Row className="gy-4">
           <Col lg={4}>
             <div className="fp-sticky-panel">
-              <p className="fp-section-eyebrow mb-2">
-                <span className="fp-index">02</span>
-                <span aria-hidden="true">/</span>
-                <span>Rekam Jejak</span>
-              </p>
+              <div className="mb-2">
+                <span className="fp-eyebrow">Rekam Jejak</span>
+              </div>
               <h2 id="journey-heading" className="fp-heading-lg mb-3">
                 Pendidikan, Pengalaman &amp; Pencapaian
               </h2>
               <p className="fp-text-muted mb-4">
-                Buka setiap bagian rekam jejak berikut untuk melihat lini masa perjalanan akademik,
-                pelatihan komunitas, dan capaian proyek nyata.
+                Buka tiap bagian untuk melihat catatan kuliah, pelatihan komunitas, dan proyek yang
+                sudah selesai.
               </p>
 
               <div className="fp-quiet-list">
@@ -42,8 +39,7 @@ export default function JourneyAccordion() {
           </Col>
 
           <Col lg={8}>
-            <Reveal delay={0.04}>
-              <Accordion defaultActiveKey="0" className="fp-accordion">
+            <Accordion defaultActiveKey="0" className="fp-accordion">
                 <Accordion.Item eventKey="0">
                   <Accordion.Header>
                     <i className="bi bi-mortarboard me-2" aria-hidden="true" />
@@ -100,7 +96,6 @@ export default function JourneyAccordion() {
                   </Accordion.Body>
                 </Accordion.Item>
               </Accordion>
-            </Reveal>
           </Col>
         </Row>
       </Container>

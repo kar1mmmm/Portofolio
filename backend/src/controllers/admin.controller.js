@@ -49,7 +49,9 @@ export function createAdminController(adminService, contentService) {
     },
 
     async getContent(_req, res) {
-      const { content, updatedAtByKey } = await contentService.getAllContent();
+      const { content, updatedAtByKey } = await contentService.getAllContent({
+        includeDrafts: true,
+      });
       return res.status(200).json({
         success: true,
         data: content,

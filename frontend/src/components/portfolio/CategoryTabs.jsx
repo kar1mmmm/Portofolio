@@ -8,7 +8,10 @@ export default function CategoryTabs({ categories, activeCategory, totalCount, o
   const tabRefs = useRef([]);
   const tabs = [
     { key: 'all', label: `Semua (${totalCount})` },
-    ...categories.map((cat) => ({ key: cat.slug, label: `${cat.name} (${cat.count})` })),
+    ...categories.map((cat) => ({
+      key: cat.slug,
+      label: `${cat.name} (${cat.count})`,
+    })),
   ];
 
   return (

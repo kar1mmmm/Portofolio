@@ -79,10 +79,6 @@ export async function submitContactMessage(formData) {
   });
 }
 
-export async function checkApiHealth() {
-  return requestJson('/api/health', { timeoutMs: 3000 });
-}
-
 // --- Auth API ---
 
 export async function loginAdmin({ username, password }) {

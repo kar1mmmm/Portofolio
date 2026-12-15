@@ -4,6 +4,7 @@ import {
   educationTimeline,
   experienceTimeline,
   focusAreas,
+  practicumReports,
   profileData,
   skillGroups,
 } from '../data/siteData';
@@ -16,7 +17,7 @@ const fallbackContent = {
   experienceTimeline,
   achievementTimeline,
   skillGroups,
-  contentSource: 'fallback',
+  practicumReports,
 };
 
 const SiteContentContext = createContext(fallbackContent);
@@ -49,7 +50,9 @@ export function SiteContentProvider({ children }) {
             ? incoming.achievementTimeline
             : achievementTimeline,
           skillGroups: Array.isArray(incoming.skillGroups) ? incoming.skillGroups : skillGroups,
-          contentSource: 'live',
+          practicumReports: Array.isArray(incoming.practicumReports)
+            ? incoming.practicumReports
+            : practicumReports,
         });
       } catch {
         // Pertahankan fallback statis siteData.js secara senyap bila API tidak aktif

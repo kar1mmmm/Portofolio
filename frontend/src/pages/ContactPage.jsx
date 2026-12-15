@@ -3,7 +3,6 @@ import { Col, Container, Row, Toast, ToastContainer } from 'react-bootstrap';
 import Layout from '../components/layout/Layout';
 import ContactForm from '../components/contact/ContactForm';
 import ContactInfo from '../components/contact/ContactInfo';
-import { Reveal } from '../components/motion/MotionPrimitives';
 import { useSiteContent } from '../lib/SiteContentContext';
 
 export default function ContactPage() {
@@ -26,13 +25,15 @@ export default function ContactPage() {
         <Container>
           <Row className="align-items-center gy-4">
             <Col lg={7}>
-              <p className="fp-section-eyebrow mb-2">Hubungi Saya</p>
+              <div className="mb-2">
+                <span className="fp-eyebrow">Kontak &amp; Kolaborasi</span>
+              </div>
               <h1 id="contact-heading" className="fp-page-title mb-3">
                 Kontak &amp; Kolaborasi
               </h1>
               <p className="fp-text-muted mb-0">
-                Kirim pesan melalui formulir di bawah ini atau hubungi langsung melalui email dan
-                media sosial resmi saya.
+                Punya pertanyaan soal proyek, mau ngajak kolaborasi, atau diskusi teknis? Kirim
+                pesan lewat formulir di bawah atau langsung ke email saya.
               </p>
             </Col>
             <Col lg={5}>
@@ -61,14 +62,10 @@ export default function ContactPage() {
         <Container>
           <Row className="g-4 align-items-start">
             <Col lg={7}>
-              <Reveal>
-                <ContactForm onNotifyToast={handleNotifyToast} />
-              </Reveal>
+              <ContactForm onNotifyToast={handleNotifyToast} />
             </Col>
             <Col lg={5}>
-              <Reveal delay={0.04}>
-                <ContactInfo />
-              </Reveal>
+              <ContactInfo />
             </Col>
           </Row>
         </Container>

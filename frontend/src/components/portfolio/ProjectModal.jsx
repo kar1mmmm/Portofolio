@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Badge, Button, Carousel, Modal, Spinner } from 'react-bootstrap';
+import { getProjectRefId, getRepoPath } from '../../lib/projectMedia';
 
 export default function ProjectModal({ project, loading, show, onHide, onCopyRepo }) {
   const [slideIndex, setSlideIndex] = useState(0);
@@ -54,15 +55,20 @@ export default function ProjectModal({ project, loading, show, onHide, onCopyRep
     <Modal show={show} onHide={onHide} size="lg" centered aria-labelledby="project-detail-title">
       <Modal.Header closeButton className="fp-modal-header">
         <div className="d-flex flex-column gap-1">
-          <div className="d-flex align-items-center gap-2">
+          <div className="d-flex flex-wrap align-items-center gap-2">
             {project?.category?.name ? (
               <Badge bg="" className="fp-badge-category">
                 {project.category.name}
               </Badge>
             ) : null}
-            {project?.year ? <span className="fp-mono fp-text-muted">{project.year}</span> : null}
+            {project ? (
+              <span className="fp-tech-label">
+                {getRepoPath(project)} · {getProjectRefId(project)}
+              </span>
+            ) : null}
+            {project?.year ? <span className="fp-tech-label">· {project.year}</span> : null}
           </div>
-          <Modal.Title id="project-detail-title" className="h4 mb-0">
+          <Modal.Title id="project-detail-title" className="fp-heading-md mb-0">
             {project?.title || 'Detail Proyek'}
           </Modal.Title>
         </div>

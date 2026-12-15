@@ -1,11 +1,7 @@
 import { Card, Col, Container, OverlayTrigger, Row, Tooltip } from 'react-bootstrap';
 import { useSiteContent } from '../../lib/SiteContentContext';
 import SectionHeader from '../layout/SectionHeader';
-import {
-  AnimatedProgressBar,
-  StaggerGroup,
-  StaggerItem,
-} from '../motion/MotionPrimitives';
+import { AnimatedProgressBar } from '../motion/MotionPrimitives';
 
 export default function SkillsSection() {
   const { skillGroups } = useSiteContent();
@@ -14,20 +10,17 @@ export default function SkillsSection() {
     <section className="fp-section" aria-labelledby="skills-heading">
       <Container>
         <SectionHeader
-          index="03"
-          eyebrow="Kompetensi Teknis"
-          title="Keahlian & Teknologi"
+          eyebrow="Keahlian & Perangkat"
+          title="Teknologi yang saya gunakan"
           headingId="skills-heading"
-          lead="Arahkan kursor atau fokus keyboard pada ikon informasi di tiap keahlian untuk melihat konteks penggunaan pada repositori proyek nyata."
+          lead="Arahkan kursor atau fokus keyboard pada ikon info di tiap baris untuk melihat dipakai di repositori mana saja."
         />
 
-        <StaggerGroup stagger={0.05}>
-          <Row className="g-4">
-            {skillGroups.map((group) => (
-              <Col key={group.group} xs={12} lg={6}>
-                <StaggerItem className="h-100">
-                  <Card className="fp-card h-100">
-                    <Card.Body className="p-4 p-md-5">
+        <Row className="gy-5 gx-lg-5">
+          {skillGroups.map((group) => (
+            <Col key={group.group} xs={12} lg={6}>
+              <Card className="fp-open-card h-100">
+                    <Card.Body className="p-0">
                       <div className="pb-3 mb-4 border-bottom">
                         <h3 className="fp-heading-sm mb-1">{group.group}</h3>
                         <div className="small fp-text-muted">Pengalaman praktik</div>
@@ -69,11 +62,9 @@ export default function SkillsSection() {
                       </div>
                     </Card.Body>
                   </Card>
-                </StaggerItem>
               </Col>
             ))}
           </Row>
-        </StaggerGroup>
       </Container>
     </section>
   );

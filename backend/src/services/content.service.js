@@ -2,9 +2,21 @@ import { SITE_SECTION_KEYS, defaultSiteContent } from '../data/defaultSiteConten
 import { contentSchemasByKey } from '../schemas/cms.schema.js';
 import { AppError } from '../utils/errors.js';
 
+function filterPublishedPracticumReports(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((item) => item && typeof item === 'object' && item.published !== false)
+    .map((item) => ({
+      ...item,
+      weeks: Array.isArray(item.weeks)
+        ? item.weeks.filter((w) => w && typeof w === 'object' && w.published !== false)
+        : [],
+    }));
+}
+
 export function createContentService(prismaClient) {
   return {
-    async getAllContent() {
+    async getAllContent({ includeDrafts = false } = {}) {
       const rows = await prismaClient.siteSection.findMany({
         select: {
           key: true,
@@ -19,7 +31,11 @@ export function createContentService(prismaClient) {
 
       for (const key of SITE_SECTION_KEYS) {
         const stored = byKey.get(key);
-        content[key] = stored ? stored.data : structuredClone(defaultSiteContent[key]);
+        const value = stored ? stored.data : structuredClone(defaultSiteContent[key]);
+        content[key] =
+          key === 'practicumReports' && !includeDrafts
+            ? filterPublishedPracticumReports(value)
+            : value;
         updatedAtByKey[key] = stored?.updatedAt ? stored.updatedAt.toISOString() : null;
       }
 

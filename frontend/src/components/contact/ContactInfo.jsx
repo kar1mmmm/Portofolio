@@ -22,9 +22,9 @@ export default function ContactInfo() {
   }, []);
 
   return (
-    <div className="d-flex flex-column gap-4">
-      <Card className="fp-card">
-        <Card.Body className="p-4">
+    <div className="d-flex flex-column gap-5">
+      <Card className="fp-open-card">
+        <Card.Body className="p-0">
           <h2 className="fp-heading-sm mb-3">Informasi Kontak</h2>
           <ul className="list-unstyled fp-contact-ledger mb-4 small">
             <li className="fp-contact-row">
@@ -86,20 +86,20 @@ export default function ContactInfo() {
         </Card.Body>
       </Card>
 
-      <Card className="fp-card">
-        <Card.Body className="p-4">
+      <Card className="fp-open-card">
+        <Card.Body className="p-0">
           <h2 className="fp-heading-sm mb-1">Lokasi Kampus</h2>
-          <p className="fp-text-muted small mb-3">Universitas Andalas — Limau Manis, Padang</p>
+          <p className="fp-text-muted small mb-3">Universitas Andalas, Limau Manis, Padang</p>
           <div className="fp-map-shell">
             <div className="fp-map-fallback" aria-hidden="true">
               <i className="bi bi-geo-alt fs-4 fp-accent-text mb-2" />
               <div className="fw-semibold small">{profile.location}</div>
-              <div className="small">Universitas Andalas — Limau Manis, Padang</div>
+              <div className="small">Universitas Andalas, Limau Manis, Padang</div>
             </div>
             {isOnline ? (
               <iframe
                 src={profile.mapEmbedUrl}
-                title={`Peta lokasi — ${profile.location}`}
+                title={`Peta lokasi kampus di ${profile.location}`}
                 className="fp-map-frame"
                 referrerPolicy="no-referrer-when-downgrade"
               />

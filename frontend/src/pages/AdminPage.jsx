@@ -20,6 +20,7 @@ import CategoriesManager from '../components/admin/CategoriesManager';
 import ProfileFocusEditor from '../components/admin/ProfileFocusEditor';
 import TimelineEditor from '../components/admin/TimelineEditor';
 import SkillsEditor from '../components/admin/SkillsEditor';
+import ReportsEditor from '../components/admin/ReportsEditor';
 import MessagesInbox from '../components/admin/MessagesInbox';
 
 const ADMIN_SECTIONS = [
@@ -29,6 +30,7 @@ const ADMIN_SECTIONS = [
   { key: 'profile', label: 'Profil & Fokus', icon: 'bi-person-badge' },
   { key: 'timeline', label: 'Timeline', icon: 'bi-clock-history' },
   { key: 'skills', label: 'Skills', icon: 'bi-bar-chart-steps' },
+  { key: 'reports', label: 'Laporan Praktikum', icon: 'bi-journal-text' },
   { key: 'messages', label: 'Pesan Masuk', icon: 'bi-envelope' },
 ];
 
@@ -159,6 +161,14 @@ export default function AdminPage() {
       case 'skills':
         return (
           <SkillsEditor
+            csrfToken={session.csrfToken}
+            onNotify={notify}
+            onUnauthorized={handleUnauthorized}
+          />
+        );
+      case 'reports':
+        return (
+          <ReportsEditor
             csrfToken={session.csrfToken}
             onNotify={notify}
             onUnauthorized={handleUnauthorized}

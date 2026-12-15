@@ -1,5 +1,4 @@
 import { Col, Container, Row } from 'react-bootstrap';
-import { navItems } from '../../data/siteData';
 import { useSiteContent } from '../../lib/SiteContentContext';
 
 export default function SiteFooter() {
@@ -18,8 +17,8 @@ export default function SiteFooter() {
               <span>{profile.fullName}</span>
             </a>
             <p className="fp-text-muted mb-2 small">
-              {profile.campus} ({profile.cohort}). Membangun aplikasi web responsif, REST
-              API aman, dan proyek perangkat lunak terbuka.
+              {profile.campus} ({profile.cohort}). Fokus di pengembangan aplikasi web, REST API,
+              database SQL, dan utilitas CLI.
             </p>
             <p className="fp-text-muted mb-0 small">
               <i className="bi bi-geo-alt me-1" aria-hidden="true" />
@@ -27,20 +26,7 @@ export default function SiteFooter() {
             </p>
           </Col>
 
-          <Col lg={3} md={6} sm={6}>
-            <h2 className="h6 mb-3">Navigasi Cepat</h2>
-            <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
-              {navItems.map((item) => (
-                <li key={item.key}>
-                  <a href={item.href} className="fp-footer-link">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Col>
-
-          <Col lg={4} md={6} sm={6}>
+          <Col lg="auto" md={6} sm={6} className="ms-lg-auto">
             <h2 className="h6 mb-3">Terhubung</h2>
             <div className="d-flex flex-wrap gap-2 mb-3">
               {profile.socials.map((social) => {
@@ -50,7 +36,7 @@ export default function SiteFooter() {
                     key={social.label}
                     href={social.url}
                     className="fp-social-btn"
-                    aria-label={`${social.label} — ${social.handle}`}
+                    aria-label={`${social.label}: ${social.handle}`}
                     title={`${social.label}: ${social.handle}`}
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noopener noreferrer' : undefined}
@@ -75,12 +61,8 @@ export default function SiteFooter() {
             &copy; {currentYear} {profile.fullName}. Dibangun dengan Bootstrap 5, React, dan
             Express.
           </p>
-          <div className="d-flex flex-wrap align-items-center gap-3">
-            <span className="fp-mono">NIM {profile.nim} • Universitas Andalas</span>
-            {/* <a href="admin.html" className="fp-footer-link">
-              <i className="bi bi-sliders me-1" aria-hidden="true" />
-              CMS Admin
-            </a> */}
+          <div>
+            <span>S1 Informatika Unand · Padang, Sumatera Barat</span>
           </div>
         </div>
       </Container>

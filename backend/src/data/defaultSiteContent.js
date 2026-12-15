@@ -5,6 +5,7 @@ export const SITE_SECTION_KEYS = [
   'experienceTimeline',
   'achievementTimeline',
   'skillGroups',
+  'practicumReports',
 ];
 
 export const defaultSiteContent = {
@@ -22,12 +23,10 @@ export const defaultSiteContent = {
     phone: 'Belum dipublikasikan (hubungi via email)',
     careerTarget: 'Software Developer',
     longTermTarget: 'Chief Technology Officer (CTO)',
-    avatarUrl: '/images/profile.svg',
+    avatarUrl: '/images/profile.jpeg',
     avatarAlt: 'Identitas profil Abdul Karim Algazali',
     tagline:
       'Mahasiswa S1 Informatika Universitas Andalas yang membangun aplikasi web responsif, REST API backend dengan Node.js & MySQL, serta perangkat keamanan dan utilitas CLI.',
-    aboutSummary:
-      'Saya Abdul Karim Algazali, mahasiswa aktif Semester 3 Program Studi S1 Informatika di Universitas Andalas (Angkatan 2025) yang berdomisili di Padang, Sumatera Barat. Fokus utama pengembangan saya berada pada ekosistem JavaScript (React dan Node.js), basis data relasional SQL, serta eksplorasi keamanan aplikasi, kriptografi dasar, dan pengembangan antarmuka desktop.',
     vision:
       'Menjadi Software Developer yang merancang perangkat lunak andal, aman, dan terstruktur dengan baik, serta terus bertumbuh menuju peran kepemimpinan teknis sebagai Chief Technology Officer (CTO).',
     missions: [
@@ -238,4 +237,5 @@ export const defaultSiteContent = {
       ],
     },
   ],
+  practicumReports: [],
 };

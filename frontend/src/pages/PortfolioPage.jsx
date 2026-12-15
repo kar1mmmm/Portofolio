@@ -3,7 +3,9 @@ import { Button, Col, Container, Row, Spinner, Toast, ToastContainer } from 'rea
 import Layout from '../components/layout/Layout';
 import CategoryTabs from '../components/portfolio/CategoryTabs';
 import ProjectGrid from '../components/portfolio/ProjectGrid';
+import FloatingPreviewList from '../components/portfolio/FloatingPreviewList';
 import ProjectModal from '../components/portfolio/ProjectModal';
+import { AnimatedCounter } from '../components/motion/MotionPrimitives';
 import { fetchProjectDetail, fetchProjects } from '../lib/api';
 import {
   fallbackCategories,
@@ -28,6 +30,7 @@ export default function PortfolioPage() {
   const [projects, setProjects] = useState(fallbackProjects);
   const [categories, setCategories] = useState(fallbackCategories);
   const [activeCategory, setActiveCategory] = useState(initialQuery.category);
+  const [viewMode, setViewMode] = useState('showcase');
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [loadingList, setLoadingList] = useState(true);
   const [usingFallback, setUsingFallback] = useState(false);
@@ -158,14 +161,15 @@ export default function PortfolioPage() {
         <Container>
           <Row className="align-items-center gy-4">
             <Col lg={8}>
-              <p className="fp-section-eyebrow mb-2">Karya &amp; Repositori</p>
+              <div className="mb-2">
+                <span className="fp-eyebrow">Portofolio Karya</span>
+              </div>
               <h1 id="portfolio-heading" className="fp-page-title mb-3">
                 Portofolio Proyek ({projects.length})
               </h1>
               <p className="fp-text-muted mb-0">
-                Repositori orisinal &amp; kolaborasi utama dari akun GitHub{' '}
-                <span className="fp-mono">@kar1mmmm</span>. Saring menurut kategori atau klik kartu
-                proyek untuk melihat rinciannya.
+                Repositori asli dan proyek kolaborasi dari akun GitHub @kar1mmmm. Saring menurut
+                kategori atau klik kartu mana saja untuk melihat rinciannya.
               </p>
             </Col>
             <Col lg={4}>
@@ -173,7 +177,9 @@ export default function PortfolioPage() {
                 {categories.map((cat) => (
                   <div key={cat.slug} className="fp-header-metric">
                     <div className="fp-header-metric-label">{cat.name}</div>
-                    <div className="fp-header-metric-value fp-mono">{cat.count} proyek</div>
+                    <div className="fp-header-metric-value fp-mono">
+                      <AnimatedCounter value={cat.count} /> repo
+                    </div>
                   </div>
                 ))}
               </div>
@@ -191,13 +197,36 @@ export default function PortfolioPage() {
               totalCount={projects.length}
               onSelect={handleSelectCategory}
             />
-            <div className="small fp-mono fp-text-muted d-flex flex-wrap align-items-center gap-2">
-              <span>
-                Menampilkan {displayedProjects.length} dari {filteredProjects.length} proyek
-              </span>
-              {usingFallback ? (
-                <span role="status">· {projects.length} repo lokal</span>
-              ) : null}
+            <div className="d-flex flex-wrap align-items-center gap-3">
+              <div className="small fp-mono fp-text-muted d-flex flex-wrap align-items-center gap-2">
+                <span>
+                  Menampilkan {displayedProjects.length} dari {filteredProjects.length} proyek
+                </span>
+                {usingFallback ? (
+                  <span role="status">· {projects.length} repo lokal</span>
+                ) : null}
+              </div>
+
+              <div className="fp-view-switch" role="group" aria-label="Mode tampilan daftar proyek">
+                <button
+                  type="button"
+                  className={`fp-view-switch-btn${viewMode === 'showcase' ? ' is-active' : ''}`}
+                  aria-pressed={viewMode === 'showcase'}
+                  onClick={() => setViewMode('showcase')}
+                >
+                  <i className="bi bi-grid" aria-hidden="true" />
+                  <span>Showcase</span>
+                </button>
+                <button
+                  type="button"
+                  className={`fp-view-switch-btn${viewMode === 'index' ? ' is-active' : ''}`}
+                  aria-pressed={viewMode === 'index'}
+                  onClick={() => setViewMode('index')}
+                >
+                  <i className="bi bi-list-ul" aria-hidden="true" />
+                  <span>Indeks</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -208,11 +237,18 @@ export default function PortfolioPage() {
             </div>
           ) : (
             <>
-              <ProjectGrid
-                projects={displayedProjects}
-                onOpenDetail={handleOpenDetail}
-                featureFirst={activeCategory === 'all'}
-              />
+              {viewMode === 'index' ? (
+                <FloatingPreviewList
+                  projects={displayedProjects}
+                  onSelectProject={handleOpenDetail}
+                />
+              ) : (
+                <ProjectGrid
+                  projects={displayedProjects}
+                  onOpenDetail={handleOpenDetail}
+                  featureFirst={activeCategory === 'all'}
+                />
+              )}
 
               {activeCategory === 'all' && filteredProjects.length > 7 ? (
                 <div className="mt-5 pt-2 d-flex justify-content-center">
@@ -227,7 +263,7 @@ export default function PortfolioPage() {
                     />
                     <span>
                       {showAllProjects
-                        ? 'Tampilkan 7 Proyek Pilihan'
+                        ? 'Tampilkan 7 Proyek Unggulan'
                         : `Tampilkan Semua ${filteredProjects.length} Proyek (+${filteredProjects.length - 7} repositori lainnya)`}
                     </span>
                   </Button>

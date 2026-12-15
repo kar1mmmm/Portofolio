@@ -50,7 +50,7 @@ export function createApp({ prismaClient, config }) {
   );
 
   const publicJsonParser = express.json({ limit: '10kb' });
-  const adminJsonParser = express.json({ limit: '50kb' });
+  const adminJsonParser = express.json({ limit: '150kb' });
 
   const projectsService = createProjectsService(prismaClient);
   const contactService = createContactService(prismaClient);

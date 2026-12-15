@@ -15,7 +15,7 @@ export const fallbackProjects = [
     shortDescription:
       'Platform web pendanaan dan konservasi terumbu karang (SDG 14) dengan analisis kesehatan karang berbasis AI, alur investor & admin, serta dark mode.',
     fullDescription:
-      'CoralLink adalah platform web end-to-end untuk transparansi pendanaan dan konservasi terumbu karang (SDG 14 — Life Below Water) yang dibangun dengan React 19, Vite 8, dan React Router 7. Sebagai kontributor utama di repositori frontend (45 dari 62 commit), saya membangun alur penemuan proyek restorasi, laporan analisis kesehatan karang berbasis AI (integrasi backend Express/Prisma + model ML), alur kontribusi investor via QRIS/transfer bank dengan unggah bukti bayar, tampilan khusus admin, fitur dark mode, validasi formulir, serta hardening aksesibilitas, SEO, dan performa.',
+      'CoralLink adalah platform web end-to-end untuk transparansi pendanaan dan konservasi terumbu karang (SDG 14: Life Below Water) yang dibangun dengan React 19, Vite 8, dan React Router 7. Sebagai kontributor utama di repositori frontend (45 dari 62 commit), saya membangun alur penemuan proyek restorasi, laporan analisis kesehatan karang berbasis AI (integrasi backend Express/Prisma + model ML), alur kontribusi investor via QRIS/transfer bank dengan unggah bukti bayar, tampilan khusus admin, fitur dark mode, validasi formulir, serta hardening aksesibilitas, SEO, dan performa.',
     role: 'Kontributor Utama Frontend (45 Commit)',
     year: 2026,
     featured: true,
@@ -491,7 +491,7 @@ export const fallbackProjects = [
   {
     id: 14,
     slug: 'tugas-frontend',
-    title: 'Proyek Frontend — Metro Institute S2',
+    title: 'Proyek Frontend Metro Institute S2',
     shortDescription:
       'Repositori proyek bertahap kelas Frontend Metro Institute Season 2 dengan alur kerja Git branching dan Pull Request.',
     fullDescription:
@@ -592,11 +592,22 @@ function toWebpProjectUrl(url) {
 /** Mengonversi path gambar SVG lama pada respons API ke tangkapan layar WebP terbaru. */
 export function normalizeProjectMedia(project) {
   if (!project || typeof project !== 'object') return project;
+  const localMatch = fallbackProjects.find((item) => item.slug === project.slug);
+  const rawImages =
+    Array.isArray(project.images) && project.images.length > 1
+      ? project.images
+      : localMatch?.images || project.images;
+  const highlights =
+    Array.isArray(project.highlights) && project.highlights.length > 0
+      ? project.highlights
+      : localMatch?.highlights || project.highlights;
+
   return {
     ...project,
     thumbnailUrl: toWebpProjectUrl(project.thumbnailUrl),
-    images: Array.isArray(project.images)
-      ? project.images.map((img) => ({ ...img, url: toWebpProjectUrl(img.url) }))
-      : project.images,
+    highlights,
+    images: Array.isArray(rawImages)
+      ? rawImages.map((img) => ({ ...img, url: toWebpProjectUrl(img.url) }))
+      : rawImages,
   };
 }

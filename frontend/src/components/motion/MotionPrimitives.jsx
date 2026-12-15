@@ -1,97 +1,60 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion, useScroll, useSpring } from 'motion/react';
 
-export const EASE_SMOOTH = [0.22, 1, 0.36, 1];
-
-export const SPRING_TACTILE = {
-  type: 'spring',
-  stiffness: 400,
-  damping: 30,
-  mass: 0.8,
-};
+export const EASE_SMOOTH = [0.16, 1, 0.3, 1];
 
 export const SPRING_PILL = {
   type: 'spring',
-  stiffness: 420,
-  damping: 34,
+  stiffness: 460,
+  damping: 38,
 };
 
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 260,
-    damping: 32,
+    stiffness: 280,
+    damping: 34,
     restDelta: 0.001,
   });
 
   return <motion.div className="fp-scroll-progress" style={{ scaleX }} aria-hidden="true" />;
 }
 
-export function Reveal({ children, className = '', delay = 0, y = 12 }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.32, delay, ease: EASE_SMOOTH }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-const staggerContainerVariants = {
-  hidden: {},
-  visible: (stagger = 0.04) => ({
-    transition: {
-      staggerChildren: stagger,
-      delayChildren: 0.02,
-    },
-  }),
-};
-
-const staggerItemVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.28, ease: EASE_SMOOTH },
-  },
-};
-
-export function StaggerGroup({ children, className = '', stagger = 0.04, immediate = false }) {
-  if (immediate) {
-    return (
-      <motion.div
-        className={className}
-        variants={staggerContainerVariants}
-        custom={stagger}
-        initial="hidden"
-        animate="visible"
-      >
-        {children}
-      </motion.div>
-    );
+/**
+ * Momen gerak unggulan di Hero: masked reveal bertahap untuk tipografi & header.
+ */
+export function HeroMaskReveal({ children, className = '', delay = 0.08 }) {
+  const prefersReduced = useReducedMotion();
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
   }
-
   return (
     <motion.div
       className={className}
-      variants={staggerContainerVariants}
-      custom={stagger}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 'some' }}
+      initial={{ opacity: 0, y: 12, clipPath: 'inset(0 0 22% 0)' }}
+      animate={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }}
+      transition={{ duration: 0.52, delay, ease: EASE_SMOOTH }}
     >
       {children}
     </motion.div>
   );
 }
 
-export function StaggerItem({ children, className = '' }) {
+/**
+ * Momen gerak unggulan di Hero: shutter reveal halus pada bingkai viewport utama.
+ */
+export function HeroShutterFrame({ children, className = '', delay = 0.2 }) {
+  const prefersReduced = useReducedMotion();
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
   return (
-    <motion.div className={className} variants={staggerItemVariants}>
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, clipPath: 'inset(0 0 10% 0)' }}
+      animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+      transition={{ duration: 0.58, delay, ease: EASE_SMOOTH }}
+    >
       {children}
     </motion.div>
   );
@@ -113,7 +76,7 @@ export function AnimatedProgressBar({ now, ariaLabel, className = '' }) {
         initial={prefersReduced ? { width: `${clamped}%` } : { width: '0%' }}
         whileInView={{ width: `${clamped}%` }}
         viewport={{ once: true, amount: 'some' }}
-        transition={{ duration: 0.65, ease: EASE_SMOOTH }}
+        transition={{ duration: 0.6, ease: EASE_SMOOTH }}
       />
     </div>
   );
@@ -138,7 +101,7 @@ export function AnimatedCounter({ value }) {
     }
 
     let frameId = 0;
-    const duration = 320;
+    const duration = 560;
     const startTime = performance.now();
 
     const tick = (now) => {
@@ -155,5 +118,9 @@ export function AnimatedCounter({ value }) {
     return () => cancelAnimationFrame(frameId);
   }, [isNumeric, numericValue, prefersReduced, isInView, value]);
 
-  return <span ref={ref}>{display}</span>;
+  return (
+    <span ref={ref} className="fp-tabular">
+      {display}
+    </span>
+  );
 }

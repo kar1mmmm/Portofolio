@@ -93,8 +93,9 @@ export default function ProfileFocusEditor({ csrfToken, onNotify, onUnauthorized
     event.preventDefault();
     setSavingKey('profile');
     try {
+      const { aboutSummary: _legacySummary, ...restProfile } = profile;
       const cleanProfile = {
-        ...profile,
+        ...restProfile,
         missions: (profile.missions || []).map((m) => m.trim()).filter(Boolean),
       };
       const res = await updateAdminContentSection('profile', cleanProfile, csrfToken);
@@ -368,19 +369,6 @@ export default function ProfileFocusEditor({ csrfToken, onNotify, onUnauthorized
                         rows={2}
                         value={profile.tagline}
                         onChange={(e) => updateProfileField('tagline', e.target.value)}
-                        required
-                      />
-                    </Form.Group>
-                  </Col>
-
-                  <Col xs={12}>
-                    <Form.Group controlId="prof-summary">
-                      <Form.Label className="small fw-semibold">Ringkasan Profil (About)</Form.Label>
-                      <Form.Control
-                        as="textarea"
-                        rows={3}
-                        value={profile.aboutSummary}
-                        onChange={(e) => updateProfileField('aboutSummary', e.target.value)}
                         required
                       />
                     </Form.Group>

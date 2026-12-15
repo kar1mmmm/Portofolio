@@ -1,4 +1,4 @@
-const THEME_STORAGE_KEY = 'fp-theme';
+const THEME_STORAGE_KEY = 'fp-theme-v4';
 
 export function getInitialTheme() {
   if (typeof document !== 'undefined') {
@@ -8,17 +8,14 @@ export function getInitialTheme() {
   try {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') return saved;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
   } catch {
     // Abaikan jika storage dibatasi browser
   }
-  return 'light';
+  return 'dark';
 }
 
 export function applyTheme(theme) {
-  const normalized = theme === 'dark' ? 'dark' : 'light';
+  const normalized = theme === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-bs-theme', normalized);
   try {
     localStorage.setItem(THEME_STORAGE_KEY, normalized);

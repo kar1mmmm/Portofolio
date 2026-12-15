@@ -19,6 +19,7 @@ export default defineConfig({
         main: resolve(rootDir, 'index.html'),
         about: resolve(rootDir, 'about.html'),
         portofolio: resolve(rootDir, 'portofolio.html'),
+        report: resolve(rootDir, 'report.html'),
         kontak: resolve(rootDir, 'kontak.html'),
         admin: resolve(rootDir, 'admin.html'),
       },

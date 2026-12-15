@@ -1,5 +1,5 @@
 ================================================================================
-WEBSITE PORTOFOLIO — ABDUL KARIM ALGAZALI
+WEBSITE PORTOFOLIO ABDUL KARIM ALGAZALI
 Tugas Project Ujian Akhir Mata Kuliah Desain Web
 Dosen Pengampu : Nurfiah, S.ST., M.Kom.
 Mahasiswa      : Abdul Karim Algazali (NIM: 2511532029)
@@ -28,10 +28,15 @@ dan obsidian di Dark Mode) dengan dukungan Light + Dark mode toggle.
                                & server-side, tombol Submit disabled hingga valid,
                                Alert Success/Error/Warning, Toast, Informasi Kontak,
                                dan Google Maps embed Universitas Andalas)
+- frontend/report.html       : Halaman Report (Breadcrumb, Tab Filter Mata Praktikum,
+                               pencarian modul/pekan, dan Modal Detail laporan)
+- frontend/admin.html        : Dashboard Custom JS CMS (Login admin HttpOnly + CSRF,
+                               kelola Proyek, Kategori, Profil & Fokus, Timeline,
+                               Skills, Laporan Praktikum, dan Kotak Masuk Pesan)
 - frontend/css/custom.css    : Kustomisasi desain berbasis CSS variables (--bs-* &
                                token warna/spasi/tipografi Light & Dark mode)
-- frontend/public/images/    : Aset gambar (favicon monokrom, mark teknis profil.svg,
-                               21 screenshot .webp otentik + 17 cover SVG proyek)
+- frontend/public/images/    : Aset gambar (favicon, foto profil profile.jpeg, dan
+                               21 screenshot .webp proyek)
 - backend/                   : REST API Express + Prisma ORM + MySQL dengan Helmet,
                                CORS allowlist, Zod .strict(), Rate Limiting, Honeypot,
                                dan Global Error Handler
@@ -46,7 +51,7 @@ A. Backend (API + MySQL)
    2. Masuk ke folder backend dan salin konfigurasi environment:
       cd backend
       copy .env.example .env   (sesuaikan DATABASE_URL bila MySQL memakai password)
-   3. Instal dependensi, jalankan migrasi, seed 16 proyek, lalu jalankan server:
+   3. Instal dependensi, jalankan migrasi, seed 17 proyek, lalu jalankan server:
       npm install
       npx prisma migrate dev --name init
       npm run seed

@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <style>
-    .bg { fill: #111113; }
-    .ring { stroke: rgba(255, 255, 255, 0.16); }
-    .fg { fill: #FAFAFA; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #F4F4F5; }
-      .ring { stroke: rgba(24, 24, 27, 0.18); }
-      .fg { fill: #0A0A0B; }
+    .bg { fill: #0B0F19; }
+    .ring { stroke: rgba(96, 165, 250, 0.35); }
+    .fg { fill: #F1F5F9; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #0F172A; }
+      .ring { stroke: rgba(29, 78, 216, 0.35); }
+      .fg { fill: #F8FAFC; }
     }
   </style>
-  <rect class="bg" width="64" height="64" rx="12"/>
-  <rect class="ring" x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke-width="1.5"/>
-  <text class="fg" x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Inter, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5">AK</text>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <rect class="ring" x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke-width="1.5"/>
+  <text class="fg" x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="'Instrument Sans', 'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5">AK</text>
 </svg>

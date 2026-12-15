@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const ALLOWED_SUBJECTS = ['kolaborasi', 'rekrutmen', 'konsultasi', 'lainnya'];
+const ALLOWED_SUBJECTS = ['kolaborasi', 'rekrutmen', 'konsultasi', 'lainnya'];
 
 export const createContactSchema = z
   .object({

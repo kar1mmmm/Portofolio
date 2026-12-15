@@ -27,14 +27,34 @@ function isSafeMailtoUrl(val) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailPart);
 }
 
-export const safeWebUrl = z
+function isValidIsoDate(val) {
+  if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(val)) return false;
+  const [y, m, d] = val.split('-').map(Number);
+  const parsed = new Date(Date.UTC(y, m - 1, d));
+  return (
+    parsed.getUTCFullYear() === y &&
+    parsed.getUTCMonth() === m - 1 &&
+    parsed.getUTCDate() === d
+  );
+}
+
+const REPORT_FILE_TYPES = [
+  'PDF',
+  'Google Drive',
+  'DOCX',
+  'GitHub',
+  'Notion',
+  'Web / Lainnya',
+];
+
+const safeWebUrl = z
   .string()
   .trim()
   .min(1, 'URL wajib diisi.')
   .max(255, 'URL maksimal 255 karakter.')
   .refine(isSafeHttpUrl, 'URL harus menggunakan protokol http:// atau https:// yang valid.');
 
-export const safeAssetOrWebUrl = z
+const safeAssetOrWebUrl = z
   .string()
   .trim()
   .min(1, 'Path atau URL gambar wajib diisi.')
@@ -44,7 +64,7 @@ export const safeAssetOrWebUrl = z
     'URL gambar harus berupa URL http(s):// atau path lokal yang diawali / (tanpa ..).'
   );
 
-export const safeSocialUrl = z
+const safeSocialUrl = z
   .string()
   .trim()
   .min(1, 'URL sosial media wajib diisi.')
@@ -54,7 +74,7 @@ export const safeSocialUrl = z
     'URL harus menggunakan protokol http://, https://, atau mailto: yang valid.'
   );
 
-export const safeIconClass = z
+const safeIconClass = z
   .string()
   .trim()
   .max(60, 'Kelas ikon maksimal 60 karakter.')
@@ -91,7 +111,7 @@ export const categoryBodySchema = z
   })
   .strict();
 
-export const projectImageInputSchema = z
+const projectImageInputSchema = z
   .object({
     url: safeAssetOrWebUrl,
     alt: z
@@ -205,7 +225,6 @@ const profileContentSchema = z
     avatarUrl: safeAssetOrWebUrl,
     avatarAlt: z.string().trim().min(2).max(200),
     tagline: z.string().trim().min(10).max(500),
-    aboutSummary: z.string().trim().min(10).max(2000),
     vision: z.string().trim().min(10).max(1000),
     missions: z.array(z.string().trim().min(5).max(400)).min(1).max(10),
     socials: z
@@ -301,6 +320,117 @@ const skillGroupsContentSchema = z
   .min(1, 'Minimal 1 kelompok skill.')
   .max(8);
 
+const safeOptionalReportFileUrl = z
+  .string()
+  .trim()
+  .max(500, 'URL atau path file laporan maksimal 500 karakter.')
+  .refine(
+    (val) => val === '' || isSafeHttpUrl(val) || isSafeRelativeAssetPath(val),
+    'URL file laporan harus berupa URL http(s):// atau path lokal yang diawali / (tanpa ..).'
+  )
+  .default('');
+
+const safeOptionalRepoUrl = z
+  .string()
+  .trim()
+  .max(500, 'URL repositori maksimal 500 karakter.')
+  .refine(
+    (val) => val === '' || isSafeHttpUrl(val),
+    'URL repositori harus menggunakan protokol http:// atau https:// yang valid.'
+  )
+  .default('');
+
+const practicumWeekSchema = z
+  .object({
+    id: z
+      .string({ error: 'ID pekan wajib diisi.' })
+      .trim()
+      .min(1, 'ID pekan minimal 1 karakter.')
+      .max(140, 'ID pekan maksimal 140 karakter.')
+      .regex(slugRegex, 'ID pekan hanya boleh huruf kecil, angka, dan tanda hubung (-).'),
+    weekNumber: z.coerce
+      .number({ error: 'Nomor pekan wajib berupa angka.' })
+      .int('Nomor pekan harus bilangan bulat.')
+      .min(1, 'Nomor pekan minimal 1.')
+      .max(52, 'Nomor pekan maksimal 52.'),
+    title: z
+      .string({ error: 'Judul laporan pekan wajib diisi.' })
+      .trim()
+      .min(2, 'Judul laporan pekan minimal 2 karakter.')
+      .max(200, 'Judul laporan pekan maksimal 200 karakter.'),
+    date: z
+      .string()
+      .trim()
+      .refine(
+        (val) => val === '' || isValidIsoDate(val),
+        'Tanggal laporan harus berformat YYYY-MM-DD yang valid.'
+      )
+      .default(''),
+    fileType: z
+      .enum(REPORT_FILE_TYPES, {
+        error: 'Format berkas laporan tidak dikenal.',
+      })
+      .default('PDF'),
+    fileUrl: safeOptionalReportFileUrl,
+    repoUrl: safeOptionalRepoUrl,
+    summary: z.string().trim().max(1500, 'Ringkasan laporan maksimal 1500 karakter.').default(''),
+    published: z.boolean().default(true),
+  })
+  .strict();
+
+const practicumReportItemSchema = z
+  .object({
+    id: z
+      .string({ error: 'ID slug praktikum wajib diisi.' })
+      .trim()
+      .min(1, 'ID slug praktikum minimal 1 karakter.')
+      .max(100, 'ID slug praktikum maksimal 100 karakter.')
+      .regex(slugRegex, 'ID slug praktikum hanya boleh huruf kecil, angka, dan tanda hubung (-).'),
+    name: z
+      .string({ error: 'Nama praktikum wajib diisi.' })
+      .trim()
+      .min(2, 'Nama praktikum minimal 2 karakter.')
+      .max(150, 'Nama praktikum maksimal 150 karakter.'),
+    courseCode: z.string().trim().max(40, 'Kode mata kuliah maksimal 40 karakter.').default(''),
+    semester: z.string().trim().max(80, 'Semester maksimal 80 karakter.').default(''),
+    description: z.string().trim().max(600, 'Deskripsi praktikum maksimal 600 karakter.').default(''),
+    published: z.boolean().default(true),
+    weeks: z
+      .array(practicumWeekSchema)
+      .max(32, 'Maksimal 32 pekan per mata praktikum.')
+      .default([]),
+  })
+  .strict();
+
+const practicumReportsContentSchema = z
+  .array(practicumReportItemSchema)
+  .max(30, 'Maksimal 30 mata praktikum.')
+  .superRefine((items, ctx) => {
+    const seenPracticumIds = new Set();
+    items.forEach((practicum, pIdx) => {
+      if (seenPracticumIds.has(practicum.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [pIdx, 'id'],
+          message: `ID slug praktikum "${practicum.id}" duplikat. Gunakan ID slug yang unik.`,
+        });
+      }
+      seenPracticumIds.add(practicum.id);
+
+      const seenWeekIds = new Set();
+      practicum.weeks.forEach((week, wIdx) => {
+        if (seenWeekIds.has(week.id)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [pIdx, 'weeks', wIdx, 'id'],
+            message: `ID pekan "${week.id}" duplikat di dalam praktikum "${practicum.name}".`,
+          });
+        }
+        seenWeekIds.add(week.id);
+      });
+    });
+  });
+
 export const contentSchemasByKey = {
   profile: profileContentSchema,
   focusAreas: focusAreasContentSchema,
@@ -308,6 +438,7 @@ export const contentSchemasByKey = {
   experienceTimeline: experienceTimelineContentSchema,
   achievementTimeline: achievementTimelineContentSchema,
   skillGroups: skillGroupsContentSchema,
+  practicumReports: practicumReportsContentSchema,
 };
 
 export const updateContentBodySchema = z

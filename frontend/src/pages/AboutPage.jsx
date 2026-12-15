@@ -14,13 +14,15 @@ export default function AboutPage() {
         <Container>
           <Row className="align-items-center gy-4">
             <Col lg={8}>
-              <p className="fp-section-eyebrow mb-2">Tentang Saya</p>
+              <div className="mb-2">
+                <span className="fp-eyebrow">Tentang Saya</span>
+              </div>
               <h1 id="about-page-heading" className="fp-page-title mb-3">
-                Latar Belakang, Perjalanan &amp; Keahlian
+                Latar Belakang, Riwayat &amp; Keahlian
               </h1>
               <p className="fp-text-muted mb-0">
-                Ringkasan jujur mengenai pendidikan di Universitas Andalas, pengalaman komunitas,
-                serta teknologi yang saya gunakan dalam proyek nyata.
+                Catatan singkat soal kuliah di Universitas Andalas, pengalaman komunitas, dan stack
+                yang biasa saya pakai di repositori.
               </p>
             </Col>
             <Col lg={4}>

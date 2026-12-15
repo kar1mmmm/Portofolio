@@ -529,7 +529,7 @@ export default function ProjectsManager({ csrfToken, onNotify, onUnauthorized })
                     type="text"
                     value={form.thumbnailUrl}
                     onChange={(e) => handleFieldChange('thumbnailUrl', e.target.value)}
-                    placeholder="/images/projects/nama.svg"
+                    placeholder="/images/projects/nama.webp"
                     required
                   />
                 </Form.Group>
