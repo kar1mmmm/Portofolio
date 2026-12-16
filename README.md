@@ -1,6 +1,7 @@
 <div align="center">
 
-# Portfolio Website & Custom JS CMS — Abdul Karim Algazali
+# Portfolio Website & Custom JS CMS
+# Abdul Karim Algazali
 
 
 <p>
