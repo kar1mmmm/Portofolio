@@ -189,6 +189,10 @@ body {
   position: relative;
 }
 
+.min-w-0 {
+  min-width: 0;
+}
+
 /* Enforce strictly weights 400 and 600 */
 h1,
 h2,
