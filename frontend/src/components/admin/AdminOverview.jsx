@@ -153,7 +153,7 @@ export default function AdminOverview({ onNavigate, onUnauthorized }) {
                   Edit Timeline &amp; Prestasi
                 </Button>
                 <Button variant="outline-secondary" size="sm" onClick={() => onNavigate('skills')}>
-                  <i className="bi bi-bar-chart-steps me-1" aria-hidden="true" />
+                  <i className="bi bi-layers me-1" aria-hidden="true" />
                   Edit Keahlian
                 </Button>
                 <Button variant="outline-secondary" size="sm" onClick={() => onNavigate('reports')}>

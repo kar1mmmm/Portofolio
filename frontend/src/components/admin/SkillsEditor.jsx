@@ -1,6 +1,26 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Button, Card, Col, Form, ProgressBar, Row, Spinner } from 'react-bootstrap';
+import { Alert, Button, Card, Col, Form, Row, Spinner } from 'react-bootstrap';
+import { SKILL_TIER_PRESETS, isPrimarySkillTier } from '../../data/siteData';
 import { fetchAdminContent, updateAdminContentSection } from '../../lib/api';
+
+function normalizeEditableSkillGroups(groups) {
+  if (!Array.isArray(groups)) return [];
+  return groups.map((g) => ({
+    group: typeof g?.group === 'string' ? g.group : '',
+    items: Array.isArray(g?.items)
+      ? g.items.map((item) => ({
+          name: typeof item?.name === 'string' ? item.name : '',
+          label: typeof item?.label === 'string' ? item.label : '',
+          context:
+            typeof item?.context === 'string'
+              ? item.context
+              : typeof item?.tooltip === 'string'
+                ? item.tooltip
+                : '',
+        }))
+      : [],
+  }));
+}
 
 export default function SkillsEditor({ csrfToken, onNotify, onUnauthorized }) {
   const [skillGroups, setSkillGroups] = useState([]);
@@ -13,7 +33,7 @@ export default function SkillsEditor({ csrfToken, onNotify, onUnauthorized }) {
     setError('');
     try {
       const res = await fetchAdminContent();
-      setSkillGroups(res.data?.skillGroups || []);
+      setSkillGroups(normalizeEditableSkillGroups(res.data?.skillGroups));
     } catch (err) {
       if (err.status === 401) {
         onUnauthorized();
@@ -40,7 +60,7 @@ export default function SkillsEditor({ csrfToken, onNotify, onUnauthorized }) {
       ...prev,
       {
         group: 'Kelompok Keahlian Baru',
-        items: [{ name: '', level: 70, label: 'Aktif Dipakai', tooltip: '' }],
+        items: [{ name: '', label: 'Aktif Dipakai', context: '' }],
       },
     ]);
   };
@@ -67,7 +87,7 @@ export default function SkillsEditor({ csrfToken, onNotify, onUnauthorized }) {
         gi === groupIdx
           ? {
               ...g,
-              items: [...g.items, { name: '', level: 75, label: 'Aktif Dipakai', tooltip: '' }],
+              items: [...g.items, { name: '', label: 'Aktif Dipakai', context: '' }],
             }
           : g
       )
@@ -90,14 +110,13 @@ export default function SkillsEditor({ csrfToken, onNotify, onUnauthorized }) {
         group: g.group.trim(),
         items: g.items.map((item) => ({
           name: item.name.trim(),
-          level: Math.max(0, Math.min(100, Number(item.level) || 0)),
           label: item.label.trim(),
-          tooltip: item.tooltip.trim(),
+          context: item.context.trim(),
         })),
       }));
       const res = await updateAdminContentSection('skillGroups', normalized, csrfToken);
-      setSkillGroups(res.data.data);
-      onNotify('success', 'Skills Disimpan', 'Daftar keahlian dan progress bar telah diperbarui.');
+      setSkillGroups(normalizeEditableSkillGroups(res.data.data));
+      onNotify('success', 'Skills Disimpan', 'Daftar keahlian dan konteks proyek telah diperbarui.');
     } catch (err) {
       if (err.status === 401) {
         onUnauthorized();
@@ -125,29 +144,41 @@ export default function SkillsEditor({ csrfToken, onNotify, onUnauthorized }) {
 
   return (
     <Form onSubmit={handleSave} className="d-flex flex-column gap-4">
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <div>
-          <h2 className="fp-heading-md mb-1">Editor Keahlian &amp; Progress Bar</h2>
-          <p className="small fp-text-muted mb-0">
-            Mengatur kelompok skill, nilai persentase progress bar, dan teks tooltip di halaman Home &amp; About.
-          </p>
+      <div>
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <h2 className="fp-heading-md mb-1">Editor Keahlian &amp; Konteks Proyek</h2>
+            <p className="small fp-text-muted mb-0">
+              Mengatur kelompok teknologi, kategori pemakaian, dan bukti proyek nyata yang tampil di halaman Home &amp; About.
+            </p>
+          </div>
+          <div className="d-flex gap-2">
+            <Button
+              type="button"
+              variant="outline-secondary"
+              size="sm"
+              onClick={addGroup}
+              disabled={skillGroups.length >= 8}
+            >
+              <i className="bi bi-plus-lg me-1" aria-hidden="true" />
+              Tambah Grup
+            </Button>
+            <Button type="submit" variant="primary" size="sm" disabled={saving}>
+              {saving ? 'Menyimpan...' : 'Simpan Semua Skills'}
+            </Button>
+          </div>
         </div>
-        <div className="d-flex gap-2">
-          <Button
-            type="button"
-            variant="outline-secondary"
-            size="sm"
-            onClick={addGroup}
-            disabled={skillGroups.length >= 8}
-          >
-            <i className="bi bi-plus-lg me-1" aria-hidden="true" />
-            Tambah Grup
-          </Button>
-          <Button type="submit" variant="primary" size="sm" disabled={saving}>
-            {saving ? 'Menyimpan...' : 'Simpan Semua Skills'}
-          </Button>
-        </div>
+        <p className="small fp-text-muted mt-2 mb-0">
+          Catatan: Label <span className="fw-semibold">Fokus Utama</span> dan{' '}
+          <span className="fw-semibold">Harian</span> otomatis ditandai dengan warna aksen utama di halaman publik.
+        </p>
       </div>
+
+      <datalist id="fp-skill-tier-presets">
+        {SKILL_TIER_PRESETS.map((preset) => (
+          <option key={preset} value={preset} />
+        ))}
+      </datalist>
 
       {skillGroups.map((group, gi) => (
         <Card key={gi} className="fp-card">
@@ -159,6 +190,7 @@ export default function SkillsEditor({ csrfToken, onNotify, onUnauthorized }) {
                   onChange={(e) => updateGroupName(gi, e.target.value)}
                   className="fw-semibold"
                   placeholder="Nama kelompok skill"
+                  aria-label="Nama kelompok skill"
                   required
                 />
               </Col>
@@ -184,78 +216,84 @@ export default function SkillsEditor({ csrfToken, onNotify, onUnauthorized }) {
             </Row>
 
             <div className="d-flex flex-column gap-3">
-              {group.items.map((skill, si) => (
-                <div key={si} className="p-3 rounded border fp-admin-skill-row">
-                  <Row className="g-2 align-items-center">
-                    <Col md={4}>
-                      <Form.Label className="small fp-text-muted mb-1">Nama Teknologi</Form.Label>
-                      <Form.Control
-                        size="sm"
-                        value={skill.name}
-                        onChange={(e) => updateSkill(gi, si, 'name', e.target.value)}
-                        required
-                      />
-                    </Col>
-                    <Col md={3}>
-                      <Form.Label className="small fp-text-muted mb-1">Label Kategori</Form.Label>
-                      <Form.Control
-                        size="sm"
-                        value={skill.label}
-                        onChange={(e) => updateSkill(gi, si, 'label', e.target.value)}
-                        placeholder="Fokus Utama"
-                        required
-                      />
-                    </Col>
-                    <Col md={4}>
-                      <Form.Label className="small fp-text-muted mb-1">
-                        Tingkat Penguasaan ({skill.level}%)
-                      </Form.Label>
-                      <div className="d-flex align-items-center gap-2">
-                        <Form.Range
-                          min={0}
-                          max={100}
-                          value={skill.level}
-                          onChange={(e) => updateSkill(gi, si, 'level', Number(e.target.value))}
-                        />
+              {group.items.map((skill, si) => {
+                const nameId = `fp-skill-name-${gi}-${si}`;
+                const labelId = `fp-skill-label-${gi}-${si}`;
+                const contextId = `fp-skill-context-${gi}-${si}`;
+                const previewLabel = skill.label.trim() || 'Aktif Dipakai';
+                const badgeClass = isPrimarySkillTier(previewLabel)
+                  ? 'fp-badge-category'
+                  : 'fp-badge-stack';
+
+                return (
+                  <div key={si} className="p-3 rounded border fp-admin-skill-row">
+                    <Row className="g-2 align-items-start">
+                      <Col md={5}>
+                        <Form.Label htmlFor={nameId} className="small fp-text-muted mb-1">
+                          Nama Teknologi
+                        </Form.Label>
                         <Form.Control
-                          type="number"
+                          id={nameId}
                           size="sm"
-                          min={0}
-                          max={100}
-                          className="fp-mono fp-admin-level-input"
-                          value={skill.level}
-                          onChange={(e) => updateSkill(gi, si, 'level', Number(e.target.value))}
+                          value={skill.name}
+                          onChange={(e) => updateSkill(gi, si, 'name', e.target.value)}
+                          placeholder="mis. JavaScript (ES6+)"
                           required
                         />
-                      </div>
-                    </Col>
-                    <Col md={1} className="text-end pt-md-4">
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline-danger"
-                        disabled={group.items.length <= 1}
-                        onClick={() => removeSkill(gi, si)}
-                        aria-label="Hapus skill"
-                      >
-                        <i className="bi bi-trash" aria-hidden="true" />
-                      </Button>
-                    </Col>
-                    <Col xs={12}>
-                      <Form.Control
-                        size="sm"
-                        placeholder="Teks tooltip penjelasan konteks proyek..."
-                        value={skill.tooltip}
-                        onChange={(e) => updateSkill(gi, si, 'tooltip', e.target.value)}
-                        required
-                      />
-                    </Col>
-                    <Col xs={12}>
-                      <ProgressBar now={Number(skill.level) || 0} className="fp-admin-progress-sm" />
-                    </Col>
-                  </Row>
-                </div>
-              ))}
+                      </Col>
+                      <Col md={4}>
+                        <Form.Label htmlFor={labelId} className="small fp-text-muted mb-1">
+                          Kategori Pemakaian
+                        </Form.Label>
+                        <Form.Control
+                          id={labelId}
+                          size="sm"
+                          list="fp-skill-tier-presets"
+                          value={skill.label}
+                          onChange={(e) => updateSkill(gi, si, 'label', e.target.value)}
+                          placeholder="Fokus Utama / Aktif Dipakai"
+                          required
+                        />
+                      </Col>
+                      <Col md={2}>
+                        <div className="small fp-text-muted mb-1">Pratinjau</div>
+                        <div className="pt-1">
+                          <span className={`${badgeClass} d-inline-block mw-100 text-truncate`}>
+                            {previewLabel}
+                          </span>
+                        </div>
+                      </Col>
+                      <Col md={1} className="text-end pt-md-4">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline-danger"
+                          disabled={group.items.length <= 1}
+                          onClick={() => removeSkill(gi, si)}
+                          aria-label="Hapus skill"
+                        >
+                          <i className="bi bi-trash" aria-hidden="true" />
+                        </Button>
+                      </Col>
+                      <Col xs={12}>
+                        <Form.Label htmlFor={contextId} className="small fp-text-muted mb-1">
+                          Bukti Penggunaan / Konteks Proyek
+                        </Form.Label>
+                        <Form.Control
+                          id={contextId}
+                          as="textarea"
+                          rows={2}
+                          size="sm"
+                          placeholder="Jelaskan dipakai di repositori atau proyek mana saja..."
+                          value={skill.context}
+                          onChange={(e) => updateSkill(gi, si, 'context', e.target.value)}
+                          required
+                        />
+                      </Col>
+                    </Row>
+                  </div>
+                );
+              })}
             </div>
           </Card.Body>
         </Card>

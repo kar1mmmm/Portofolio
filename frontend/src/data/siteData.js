@@ -156,18 +156,44 @@ export const achievementTimeline = [
   },
 ];
 
-// edit nilai sesuai penilaian diri sendiri
-const skillLevels = {
-  javascript: 85,
-  htmlCssBootstrap: 85,
-  reactVite: 80,
-  nodeExpress: 80,
-  sqlMysqlPrisma: 75,
-  java: 75,
-  electronGui: 70,
-  pythonMl: 65,
-  gitWorkflow: 80,
-};
+export const SKILL_TIER_PRESETS = [
+  'Fokus Utama',
+  'Aktif Dipakai',
+  'Harian',
+  'Kolaborasi',
+  'Akademik',
+  'Eksplorasi',
+];
+
+const PRIMARY_SKILL_TIERS = new Set(['fokus utama', 'harian', 'utama', 'inti']);
+const ACTIVE_SKILL_TIERS = new Set(['aktif dipakai', 'aktif', 'rutin', 'produksi']);
+
+export function getSkillTierInfo(label) {
+  const normalized = String(label || '').trim().toLowerCase();
+  if (PRIMARY_SKILL_TIERS.has(normalized)) {
+    return {
+      level: 3,
+      isPrimary: true,
+      summary: 'Dipakai rutin sebagai fokus utama',
+    };
+  }
+  if (ACTIVE_SKILL_TIERS.has(normalized)) {
+    return {
+      level: 2,
+      isPrimary: false,
+      summary: 'Aktif digunakan di berbagai proyek',
+    };
+  }
+  return {
+    level: 1,
+    isPrimary: false,
+    summary: 'Dipakai dalam konteks akademik, kolaborasi, atau eksplorasi',
+  };
+}
+
+export function isPrimarySkillTier(label) {
+  return getSkillTierInfo(label).isPrimary;
+}
 
 export const skillGroups = [
   {
@@ -175,33 +201,33 @@ export const skillGroups = [
     items: [
       {
         name: 'JavaScript (ES6+)',
-        level: skillLevels.javascript,
         label: 'Fokus Utama',
-        tooltip: 'Digunakan sebagai bahasa utama pada CoralLink, NexusCore, AniFetch, GitHub CLI, ResepKuliner, dan PTN INFO.',
+        context:
+          'Digunakan sebagai bahasa utama pada CoralLink, NexusCore, AniFetch, GitHub CLI, ResepKuliner, dan PTN INFO.',
       },
       {
         name: 'HTML5, CSS3 & Bootstrap 5',
-        level: skillLevels.htmlCssBootstrap,
         label: 'Fokus Utama',
-        tooltip: 'Layout grid responsif, kustomisasi CSS variables, aksesibilitas, dan komponen UI Bootstrap 5.',
+        context:
+          'Layout grid responsif, kustomisasi CSS variables, aksesibilitas, dan komponen UI Bootstrap 5.',
       },
       {
         name: 'React.js & Vite',
-        level: skillLevels.reactVite,
         label: 'Aktif Dipakai',
-        tooltip: 'Komponen modular, React Router 7, Context API, dan arsitektur Vite pada CoralLink, ResepKuliner, dan portofolio ini.',
+        context:
+          'Komponen modular, React Router 7, Context API, dan arsitektur Vite pada CoralLink, ResepKuliner, dan portofolio ini.',
       },
       {
         name: 'Node.js & Express',
-        level: skillLevels.nodeExpress,
         label: 'Aktif Dipakai',
-        tooltip: 'Perancangan REST API modular, middleware keamanan, validasi skema, dan utilitas CLI built-in fetch.',
+        context:
+          'Perancangan REST API modular, middleware keamanan, validasi skema, dan utilitas CLI built-in fetch.',
       },
       {
         name: 'SQL, MySQL & Prisma ORM',
-        level: skillLevels.sqlMysqlPrisma,
         label: 'Aktif Dipakai',
-        tooltip: 'Pemodelan relasi tabel, connection pool mysql2 di NexusCore, serta migrasi & query aman Prisma.',
+        context:
+          'Pemodelan relasi tabel, connection pool mysql2 di NexusCore, serta migrasi & query aman Prisma.',
       },
     ],
   },
@@ -210,27 +236,27 @@ export const skillGroups = [
     items: [
       {
         name: 'Java (Akademik & OOP)',
-        level: skillLevels.java,
         label: 'Akademik',
-        tooltip: 'Praktikum Algoritma & Pemrograman, Struktur Data, PBO, serta proyek Simple RSA Encryption.',
+        context:
+          'Praktikum Algoritma & Pemrograman, Struktur Data, PBO, serta proyek Simple RSA Encryption.',
       },
       {
         name: 'Electron.js (Desktop GUI)',
-        level: skillLevels.electronGui,
         label: 'Kolaborasi',
-        tooltip: 'Merancang antarmuka desktop dan integrasi proses pemindai pada proyek kolaborasi TheRealAnnaKav.',
+        context:
+          'Merancang antarmuka desktop dan integrasi proses pemindai pada proyek kolaborasi TheRealAnnaKav.',
       },
       {
         name: 'Python (Machine Learning & FastAPI)',
-        level: skillLevels.pythonMl,
         label: 'Eksplorasi',
-        tooltip: 'Pipeline Scikit-learn 5-Fold CV, FastAPI, dan dashboard Streamlit pada Telco Customer Churn Prediction.',
+        context:
+          'Pipeline Scikit-learn 5-Fold CV, FastAPI, dan dashboard Streamlit pada Telco Customer Churn Prediction.',
       },
       {
         name: 'Git & GitHub Workflow',
-        level: skillLevels.gitWorkflow,
         label: 'Harian',
-        tooltip: 'Versioning rutin 17 proyek & kolaborasi (45 commit di CoralLink), branching per fitur, dan Pull Request.',
+        context:
+          'Versioning rutin 17 proyek & kolaborasi (45 commit di CoralLink), branching per fitur, dan Pull Request.',
       },
     ],
   },

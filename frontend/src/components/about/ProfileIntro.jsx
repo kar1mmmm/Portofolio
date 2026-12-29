@@ -1,8 +1,17 @@
 import { Card, Col, Container, Row } from 'react-bootstrap';
-import { useSiteContent } from '../../lib/SiteContentContext';
+import { profileData } from '../../data/siteData';
+import { normalizeProfileAvatarUrl, useSiteContent } from '../../lib/SiteContentContext';
 
 export default function ProfileIntro() {
   const { profile } = useSiteContent();
+  const avatarSrc = normalizeProfileAvatarUrl(profile.avatarUrl);
+
+  const handleAvatarError = (event) => {
+    const img = event.currentTarget;
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = '1';
+    img.src = profileData.avatarUrl;
+  };
 
   return (
     <section className="fp-section" aria-labelledby="profile-heading">
@@ -12,11 +21,12 @@ export default function ProfileIntro() {
             <div className="fp-sticky-panel">
               <div className="fp-profile-frame mb-4">
                 <img
-                  src={profile.avatarUrl}
+                  src={avatarSrc}
                   alt={profile.avatarAlt}
                   width="400"
                   height="400"
                   loading="eager"
+                  onError={handleAvatarError}
                   className="img-fluid w-100 h-100 object-fit-cover"
                 />
               </div>

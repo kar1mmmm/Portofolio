@@ -580,6 +580,152 @@ describe('Custom JS CMS — Auth, RBAC/CSRF, Content & CRUD API', () => {
       .set('X-CSRF-Token', csrfToken)
       .send({ data: {} });
     assert.equal(badKey.status, 422);
+
+    const legacyProfile = {
+      ...defaultSiteContent.profile,
+      avatarUrl: '/images/profile.svg',
+    };
+    await mockPrisma.siteSection.upsert({
+      where: { key: 'profile' },
+      update: { data: legacyProfile },
+      create: { key: 'profile', data: legacyProfile },
+    });
+
+    const normalizedPublicProfile = await request(app).get('/api/content');
+    assert.equal(normalizedPublicProfile.status, 200);
+    assert.equal(normalizedPublicProfile.body.data.profile.avatarUrl, '/images/profile.jpeg');
+
+    const normalizedAdminProfile = await request(app).get('/api/admin/content').set('Cookie', cookie);
+    assert.equal(normalizedAdminProfile.status, 200);
+    assert.equal(normalizedAdminProfile.body.data.profile.avatarUrl, '/images/profile.jpeg');
+  });
+
+  it('CMS Skills: memakai format konteks proyek tanpa persentase, menolak level/tooltip, dan menormalisasi data lama', async () => {
+    const { cookie, csrfToken } = await loginAsAdmin(app);
+
+    const initialPublic = await request(app).get('/api/content');
+    assert.equal(initialPublic.status, 200);
+    const firstItem = initialPublic.body.data.skillGroups[0].items[0];
+    assert.equal(typeof firstItem.name, 'string');
+    assert.equal(typeof firstItem.label, 'string');
+    assert.equal(typeof firstItem.context, 'string');
+    assert.equal(firstItem.level, undefined);
+    assert.equal(firstItem.tooltip, undefined);
+
+    const legacyGroups = [
+      {
+        group: 'Legacy Group',
+        items: [
+          {
+            name: 'JavaScript (ES6+)',
+            level: 85,
+            label: 'Fokus Utama',
+            tooltip: 'Dipakai pada CoralLink dan NexusCore.',
+          },
+        ],
+      },
+    ];
+
+    await mockPrisma.siteSection.upsert({
+      where: { key: 'skillGroups' },
+      update: { data: legacyGroups },
+      create: { key: 'skillGroups', data: legacyGroups },
+    });
+
+    const normalizedPublic = await request(app).get('/api/content');
+    assert.equal(normalizedPublic.status, 200);
+    assert.deepEqual(normalizedPublic.body.data.skillGroups, [
+      {
+        group: 'Legacy Group',
+        items: [
+          {
+            name: 'JavaScript (ES6+)',
+            label: 'Fokus Utama',
+            context: 'Dipakai pada CoralLink dan NexusCore.',
+          },
+        ],
+      },
+    ]);
+
+    const normalizedAdmin = await request(app).get('/api/admin/content').set('Cookie', cookie);
+    assert.equal(normalizedAdmin.status, 200);
+    assert.deepEqual(normalizedAdmin.body.data.skillGroups, [
+      {
+        group: 'Legacy Group',
+        items: [
+          {
+            name: 'JavaScript (ES6+)',
+            label: 'Fokus Utama',
+            context: 'Dipakai pada CoralLink dan NexusCore.',
+          },
+        ],
+      },
+    ]);
+
+    const rejectLegacyLevel = await request(app)
+      .put('/api/admin/content/skillGroups')
+      .set('Cookie', cookie)
+      .set('X-CSRF-Token', csrfToken)
+      .send({
+        data: [
+          {
+            group: 'Web & Backend',
+            items: [
+              {
+                name: 'Node.js',
+                level: 80,
+                label: 'Aktif Dipakai',
+                context: 'REST API di NexusCore.',
+              },
+            ],
+          },
+        ],
+      });
+    assert.equal(rejectLegacyLevel.status, 422);
+
+    const rejectLegacyTooltip = await request(app)
+      .put('/api/admin/content/skillGroups')
+      .set('Cookie', cookie)
+      .set('X-CSRF-Token', csrfToken)
+      .send({
+        data: [
+          {
+            group: 'Web & Backend',
+            items: [
+              {
+                name: 'Node.js',
+                label: 'Aktif Dipakai',
+                tooltip: 'REST API di NexusCore.',
+              },
+            ],
+          },
+        ],
+      });
+    assert.equal(rejectLegacyTooltip.status, 422);
+
+    const validPayload = [
+      {
+        group: 'Web & Backend',
+        items: [
+          {
+            name: 'Node.js & Express',
+            label: 'Fokus Utama',
+            context: 'Membangun REST API modular di NexusCore.',
+          },
+        ],
+      },
+    ];
+    const saveValid = await request(app)
+      .put('/api/admin/content/skillGroups')
+      .set('Cookie', cookie)
+      .set('X-CSRF-Token', csrfToken)
+      .send({ data: validPayload });
+    assert.equal(saveValid.status, 200);
+    assert.deepEqual(saveValid.body.data.data, validPayload);
+
+    const updatedPublic = await request(app).get('/api/content');
+    assert.equal(updatedPublic.status, 200);
+    assert.deepEqual(updatedPublic.body.data.skillGroups, validPayload);
   });
 
   it('CMS Laporan Praktikum: simpan struktur bertingkat, sembunyikan draft di publik, dan tolak input berbahaya', async () => {

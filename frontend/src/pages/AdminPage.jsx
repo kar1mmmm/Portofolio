@@ -29,7 +29,7 @@ const ADMIN_SECTIONS = [
   { key: 'categories', label: 'Kategori', icon: 'bi-tags' },
   { key: 'profile', label: 'Profil & Fokus', icon: 'bi-person-badge' },
   { key: 'timeline', label: 'Timeline', icon: 'bi-clock-history' },
-  { key: 'skills', label: 'Skills', icon: 'bi-bar-chart-steps' },
+  { key: 'skills', label: 'Skills', icon: 'bi-layers' },
   { key: 'reports', label: 'Laporan Praktikum', icon: 'bi-journal-text' },
   { key: 'messages', label: 'Pesan Masuk', icon: 'bi-envelope' },
 ];

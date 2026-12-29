@@ -60,28 +60,6 @@ export function HeroShutterFrame({ children, className = '', delay = 0.2 }) {
   );
 }
 
-export function AnimatedProgressBar({ now, ariaLabel, className = '' }) {
-  const prefersReduced = useReducedMotion();
-  const clamped = Math.max(0, Math.min(100, Number(now) || 0));
-
-  return (
-    <div className={`progress fp-progress ${className}`.trim()}>
-      <motion.div
-        className="progress-bar"
-        role="progressbar"
-        aria-label={ariaLabel}
-        aria-valuenow={clamped}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        initial={prefersReduced ? { width: `${clamped}%` } : { width: '0%' }}
-        whileInView={{ width: `${clamped}%` }}
-        viewport={{ once: true, amount: 'some' }}
-        transition={{ duration: 0.6, ease: EASE_SMOOTH }}
-      />
-    </div>
-  );
-}
-
 export function AnimatedCounter({ value }) {
   const numericValue = Number(value);
   const isNumeric = Number.isFinite(numericValue);

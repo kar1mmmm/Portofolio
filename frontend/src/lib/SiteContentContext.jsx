@@ -10,6 +10,24 @@ import {
 } from '../data/siteData';
 import { fetchSiteContent } from './api';
 
+const LEGACY_PROFILE_AVATAR_REGEX = /^\/images\/profile\.svg$/i;
+
+export function normalizeProfileAvatarUrl(url) {
+  const rawAvatar = typeof url === 'string' ? url.trim() : '';
+  return !rawAvatar || LEGACY_PROFILE_AVATAR_REGEX.test(rawAvatar)
+    ? profileData.avatarUrl
+    : rawAvatar;
+}
+
+function normalizeIncomingProfile(incomingProfile) {
+  if (!incomingProfile || typeof incomingProfile !== 'object') return profileData;
+  const merged = { ...profileData, ...incomingProfile };
+  return {
+    ...merged,
+    avatarUrl: normalizeProfileAvatarUrl(merged.avatarUrl),
+  };
+}
+
 const fallbackContent = {
   profile: profileData,
   focusAreas,
@@ -35,10 +53,7 @@ export function SiteContentProvider({ children }) {
 
         const incoming = res.data;
         setContent({
-          profile:
-            incoming.profile && typeof incoming.profile === 'object'
-              ? { ...profileData, ...incoming.profile }
-              : profileData,
+          profile: normalizeIncomingProfile(incoming.profile),
           focusAreas: Array.isArray(incoming.focusAreas) ? incoming.focusAreas : focusAreas,
           educationTimeline: Array.isArray(incoming.educationTimeline)
             ? incoming.educationTimeline

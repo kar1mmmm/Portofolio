@@ -2,6 +2,22 @@ import { SITE_SECTION_KEYS, defaultSiteContent } from '../data/defaultSiteConten
 import { contentSchemasByKey } from '../schemas/cms.schema.js';
 import { AppError } from '../utils/errors.js';
 
+const LEGACY_PROFILE_AVATAR_REGEX = /^\/images\/profile\.svg$/i;
+
+function normalizeProfile(profile) {
+  if (!profile || typeof profile !== 'object') {
+    return structuredClone(defaultSiteContent.profile);
+  }
+  const rawAvatar = typeof profile.avatarUrl === 'string' ? profile.avatarUrl.trim() : '';
+  return {
+    ...profile,
+    avatarUrl:
+      !rawAvatar || LEGACY_PROFILE_AVATAR_REGEX.test(rawAvatar)
+        ? defaultSiteContent.profile.avatarUrl
+        : rawAvatar,
+  };
+}
+
 function filterPublishedPracticumReports(list) {
   if (!Array.isArray(list)) return [];
   return list
@@ -10,6 +26,29 @@ function filterPublishedPracticumReports(list) {
       ...item,
       weeks: Array.isArray(item.weeks)
         ? item.weeks.filter((w) => w && typeof w === 'object' && w.published !== false)
+        : [],
+    }));
+}
+
+function normalizeSkillGroups(groups) {
+  if (!Array.isArray(groups)) return [];
+  return groups
+    .filter((group) => group && typeof group === 'object')
+    .map((group) => ({
+      group: typeof group.group === 'string' ? group.group : '',
+      items: Array.isArray(group.items)
+        ? group.items
+            .filter((item) => item && typeof item === 'object')
+            .map((item) => ({
+              name: typeof item.name === 'string' ? item.name : '',
+              label: typeof item.label === 'string' ? item.label : '',
+              context:
+                typeof item.context === 'string'
+                  ? item.context
+                  : typeof item.tooltip === 'string'
+                    ? item.tooltip
+                    : '',
+            }))
         : [],
     }));
 }
@@ -32,10 +71,15 @@ export function createContentService(prismaClient) {
       for (const key of SITE_SECTION_KEYS) {
         const stored = byKey.get(key);
         const value = stored ? stored.data : structuredClone(defaultSiteContent[key]);
-        content[key] =
-          key === 'practicumReports' && !includeDrafts
-            ? filterPublishedPracticumReports(value)
-            : value;
+        if (key === 'practicumReports' && !includeDrafts) {
+          content[key] = filterPublishedPracticumReports(value);
+        } else if (key === 'skillGroups') {
+          content[key] = normalizeSkillGroups(value);
+        } else if (key === 'profile') {
+          content[key] = normalizeProfile(value);
+        } else {
+          content[key] = value;
+        }
         updatedAtByKey[key] = stored?.updatedAt ? stored.updatedAt.toISOString() : null;
       }
 

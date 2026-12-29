@@ -305,10 +305,9 @@ const skillGroupsContentSchema = z
           .array(
             z
               .object({
-                name: z.string().trim().min(1).max(100),
-                level: z.coerce.number().int().min(0).max(100),
-                label: z.string().trim().min(1).max(60),
-                tooltip: z.string().trim().min(3).max(400),
+                name: z.string().trim().min(1, 'Nama teknologi wajib diisi.').max(100),
+                label: z.string().trim().min(1, 'Kategori pemakaian wajib diisi.').max(60),
+                context: z.string().trim().min(3, 'Konteks penggunaan minimal 3 karakter.').max(400),
               })
               .strict()
           )

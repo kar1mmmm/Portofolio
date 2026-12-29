@@ -168,37 +168,32 @@ export const defaultSiteContent = {
       items: [
         {
           name: 'JavaScript (ES6+)',
-          level: 85,
           label: 'Fokus Utama',
-          tooltip:
+          context:
             'Digunakan sebagai bahasa utama pada CoralLink, NexusCore, AniFetch, GitHub CLI, ResepKuliner, dan PTN INFO.',
         },
         {
           name: 'HTML5, CSS3 & Bootstrap 5',
-          level: 85,
           label: 'Fokus Utama',
-          tooltip:
+          context:
             'Layout grid responsif, kustomisasi CSS variables, aksesibilitas, dan komponen UI Bootstrap 5.',
         },
         {
           name: 'React.js & Vite',
-          level: 80,
           label: 'Aktif Dipakai',
-          tooltip:
+          context:
             'Komponen modular, React Router 7, Context API, dan arsitektur Vite pada CoralLink, ResepKuliner, dan portofolio ini.',
         },
         {
           name: 'Node.js & Express',
-          level: 80,
           label: 'Aktif Dipakai',
-          tooltip:
+          context:
             'Perancangan REST API modular, middleware keamanan, validasi skema, dan utilitas CLI built-in fetch.',
         },
         {
           name: 'SQL, MySQL & Prisma ORM',
-          level: 75,
           label: 'Aktif Dipakai',
-          tooltip:
+          context:
             'Pemodelan relasi tabel, connection pool mysql2 di NexusCore, serta migrasi & query aman Prisma.',
         },
       ],
@@ -208,30 +203,26 @@ export const defaultSiteContent = {
       items: [
         {
           name: 'Java (Akademik & OOP)',
-          level: 75,
           label: 'Akademik',
-          tooltip:
+          context:
             'Praktikum Algoritma & Pemrograman, Struktur Data, PBO, serta proyek Simple RSA Encryption.',
         },
         {
           name: 'Electron.js (Desktop GUI)',
-          level: 70,
           label: 'Kolaborasi',
-          tooltip:
+          context:
             'Merancang antarmuka desktop dan integrasi proses pemindai pada proyek kolaborasi TheRealAnnaKav.',
         },
         {
           name: 'Python (Machine Learning & FastAPI)',
-          level: 65,
           label: 'Eksplorasi',
-          tooltip:
+          context:
             'Pipeline Scikit-learn 5-Fold CV, FastAPI, dan dashboard Streamlit pada Telco Customer Churn Prediction.',
         },
         {
           name: 'Git & GitHub Workflow',
-          level: 80,
           label: 'Harian',
-          tooltip:
+          context:
             'Versioning rutin 17 proyek & kolaborasi (45 commit di CoralLink), branching per fitur, dan Pull Request.',
         },
       ],
