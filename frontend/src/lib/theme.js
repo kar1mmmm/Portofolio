@@ -1,4 +1,4 @@
-const THEME_STORAGE_KEY = 'fp-theme-v4';
+const THEME_STORAGE_KEY = 'fp-theme-v5';
 
 export function getInitialTheme() {
   if (typeof document !== 'undefined') {
@@ -11,11 +11,11 @@ export function getInitialTheme() {
   } catch {
     // Abaikan jika storage dibatasi browser
   }
-  return 'dark';
+  return 'light';
 }
 
 export function applyTheme(theme) {
-  const normalized = theme === 'light' ? 'light' : 'dark';
+  const normalized = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-bs-theme', normalized);
   try {
     localStorage.setItem(THEME_STORAGE_KEY, normalized);

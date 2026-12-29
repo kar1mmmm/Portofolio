@@ -5,6 +5,7 @@ import { navItems } from '../../data/siteData';
 import { useSiteContent } from '../../lib/SiteContentContext';
 import { applyTheme, getInitialTheme } from '../../lib/theme';
 import { EASE_SMOOTH } from '../motion/MotionPrimitives';
+import BrandLogo from './BrandLogo';
 
 export default function SiteNavbar({ activePage }) {
   const { profile } = useSiteContent();
@@ -56,7 +57,7 @@ export default function SiteNavbar({ activePage }) {
         <Container>
           <Navbar.Brand href="index.html" className="fp-brand">
             <span className="fp-brand-mark" aria-hidden="true">
-              {profile.monogram}
+              <BrandLogo />
             </span>
             <span>{profile.shortName}</span>
           </Navbar.Brand>

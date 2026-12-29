@@ -509,21 +509,42 @@ textarea:focus-visible,
 }
 
 .fp-brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
   color: var(--color-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  font-family: var(--font-display);
-  box-shadow: var(--shadow-xs);
-  transition: border-color var(--motion-duration) var(--motion-ease),
-    color var(--motion-duration) var(--motion-ease);
+  transition: color var(--motion-duration) var(--motion-ease);
+}
+
+.fp-brand-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.fp-brand-chevron {
+  stroke: currentColor;
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+
+.fp-brand-slash {
+  stroke: var(--color-signal);
+  transition: stroke var(--motion-duration) var(--motion-ease);
+}
+
+.fp-brand-node {
+  fill: var(--color-signal);
+  opacity: 0.9;
+  transition: opacity var(--motion-duration) var(--motion-ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -532,8 +553,19 @@ textarea:focus-visible,
   }
 
   .fp-brand:hover .fp-brand-mark {
-    border-color: var(--color-signal-border);
-    color: var(--color-signal);
+    color: var(--color-text);
+  }
+
+  .fp-brand:hover .fp-brand-chevron-left {
+    transform: translateX(-1.8px);
+  }
+
+  .fp-brand:hover .fp-brand-chevron-right {
+    transform: translateX(1.8px);
+  }
+
+  .fp-brand:hover .fp-brand-node {
+    opacity: 1;
   }
 }
 
@@ -2743,6 +2775,8 @@ html.fp-theme-switching.fp-theme-switching.fp-theme-switching.fp-theme-switching
     transition-duration: 0.01ms !important;
   }
 
+  .fp-brand:hover .fp-brand-chevron-left,
+  .fp-brand:hover .fp-brand-chevron-right,
   .fp-open-project-card:hover .fp-project-thumb,
   .fp-open-project-card:hover .fp-card-detail-btn .bi,
   button.fp-collage-front:hover,

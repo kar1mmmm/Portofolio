@@ -1,7 +1,7 @@
 export const profileData = {
   fullName: 'Abdul Karim Algazali',
   shortName: 'Abdul Karim',
-  monogram: 'AK',
+  monogram: '</>',
   role: 'Software Developer & Mahasiswa Informatika',
   campus: 'S1 Informatika, Universitas Andalas',
   nim: '2511532029',

@@ -22,6 +22,7 @@ import TimelineEditor from '../components/admin/TimelineEditor';
 import SkillsEditor from '../components/admin/SkillsEditor';
 import ReportsEditor from '../components/admin/ReportsEditor';
 import MessagesInbox from '../components/admin/MessagesInbox';
+import BrandLogo from '../components/layout/BrandLogo';
 
 const ADMIN_SECTIONS = [
   { key: 'overview', label: 'Ringkasan', icon: 'bi-speedometer2' },
@@ -193,7 +194,7 @@ export default function AdminPage() {
         <Container fluid="xl">
           <Navbar.Brand href="admin.html" className="fp-brand">
             <span className="fp-brand-mark" aria-hidden="true">
-              AK
+              <BrandLogo />
             </span>
             <span>CMS Dashboard</span>
           </Navbar.Brand>

@@ -1,5 +1,6 @@
 import { Col, Container, Row } from 'react-bootstrap';
 import { useSiteContent } from '../../lib/SiteContentContext';
+import BrandLogo from './BrandLogo';
 
 export default function SiteFooter() {
   const { profile } = useSiteContent();
@@ -12,7 +13,7 @@ export default function SiteFooter() {
           <Col lg={5} md={12}>
             <a href="index.html" className="fp-brand mb-3">
               <span className="fp-brand-mark" aria-hidden="true">
-                {profile.monogram}
+                <BrandLogo />
               </span>
               <span>{profile.fullName}</span>
             </a>
