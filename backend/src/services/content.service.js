@@ -1,6 +1,7 @@
 import { SITE_SECTION_KEYS, defaultSiteContent } from '../data/defaultSiteContent.js';
 import { contentSchemasByKey } from '../schemas/cms.schema.js';
 import { AppError } from '../utils/errors.js';
+import { stripEmDashDeep } from '../utils/textSanitizer.js';
 
 const LEGACY_PROFILE_AVATAR_REGEX = /^\/images\/profile\.svg$/i;
 
@@ -72,13 +73,13 @@ export function createContentService(prismaClient) {
         const stored = byKey.get(key);
         const value = stored ? stored.data : structuredClone(defaultSiteContent[key]);
         if (key === 'practicumReports' && !includeDrafts) {
-          content[key] = filterPublishedPracticumReports(value);
+          content[key] = stripEmDashDeep(filterPublishedPracticumReports(value));
         } else if (key === 'skillGroups') {
-          content[key] = normalizeSkillGroups(value);
+          content[key] = stripEmDashDeep(normalizeSkillGroups(value));
         } else if (key === 'profile') {
-          content[key] = normalizeProfile(value);
+          content[key] = stripEmDashDeep(normalizeProfile(value));
         } else {
-          content[key] = value;
+          content[key] = stripEmDashDeep(value);
         }
         updatedAtByKey[key] = stored?.updatedAt ? stored.updatedAt.toISOString() : null;
       }

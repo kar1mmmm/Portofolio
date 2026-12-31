@@ -2,6 +2,7 @@ import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
 import { SITE_SECTION_KEYS, defaultSiteContent } from '../src/data/defaultSiteContent.js';
 import { hashPassword, validateAdminCredentials } from '../src/utils/password.js';
+import { stripEmDashDeep } from '../src/utils/textSanitizer.js';
 
 const prisma = new PrismaClient();
 
@@ -20,7 +21,7 @@ const projects = [
     shortDescription:
       'Platform web pendanaan dan konservasi terumbu karang (SDG 14) dengan analisis kesehatan karang berbasis AI, alur investor & admin, serta dark mode.',
     fullDescription:
-      'CoralLink adalah platform web end-to-end untuk transparansi pendanaan dan konservasi terumbu karang (SDG 14 — Life Below Water) yang dibangun dengan React 19, Vite 8, dan React Router 7. Sebagai kontributor utama di repositori frontend (45 dari 62 commit), saya membangun alur penemuan proyek restorasi, laporan analisis kesehatan karang berbasis AI (integrasi backend Express/Prisma + model ML), alur kontribusi investor via QRIS/transfer bank dengan unggah bukti bayar, tampilan khusus admin, fitur dark mode, validasi formulir, serta hardening aksesibilitas, SEO, dan performa.',
+      'CoralLink adalah platform web end-to-end untuk transparansi pendanaan dan konservasi terumbu karang (SDG 14: Life Below Water) yang dibangun dengan React 19, Vite 8, dan React Router 7. Sebagai kontributor utama di repositori frontend (45 dari 62 commit), saya membangun alur penemuan proyek restorasi, laporan analisis kesehatan karang berbasis AI (integrasi backend Express/Prisma + model ML), alur kontribusi investor via QRIS/transfer bank dengan unggah bukti bayar, tampilan khusus admin, fitur dark mode, validasi formulir, serta hardening aksesibilitas, SEO, dan performa.',
     role: 'Kontributor Utama Frontend (45 Commit)',
     year: 2026,
     featured: true,
@@ -477,7 +478,7 @@ const projects = [
   },
   {
     slug: 'tugas-frontend',
-    title: 'Proyek Frontend — Metro Institute S2',
+    title: 'Proyek Frontend Metro Institute S2',
     categorySlug: 'akademik-komunitas',
     shortDescription:
       'Repositori proyek bertahap kelas Frontend Metro Institute Season 2 dengan alur kerja Git branching dan Pull Request.',
@@ -617,14 +618,24 @@ async function main() {
   }
 
   for (const key of SITE_SECTION_KEYS) {
-    await prisma.siteSection.upsert({
+    const existing = await prisma.siteSection.findUnique({
       where: { key },
-      update: {},
-      create: {
-        key,
-        data: defaultSiteContent[key],
-      },
+      select: { key: true, data: true },
     });
+
+    if (!existing) {
+      await prisma.siteSection.create({
+        data: {
+          key,
+          data: defaultSiteContent[key],
+        },
+      });
+    } else if (JSON.stringify(existing.data).includes(String.fromCharCode(0x2014))) {
+      await prisma.siteSection.update({
+        where: { key },
+        data: { data: stripEmDashDeep(existing.data) },
+      });
+    }
   }
 
   const adminUsername = process.env.CMS_ADMIN_USERNAME?.trim();

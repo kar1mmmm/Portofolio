@@ -1,5 +1,7 @@
 // Fallback lokal yang identik dengan seed database MySQL agar demo tetap jalan jika API offline.
 
+import { stripEmDashDeep } from '../lib/textSanitizer';
+
 export const fallbackCategories = [
   { slug: 'backend-keamanan', name: 'Backend & Keamanan', count: 4 },
   { slug: 'web-app', name: 'Web Application', count: 4 },
@@ -602,12 +604,12 @@ export function normalizeProjectMedia(project) {
       ? project.highlights
       : localMatch?.highlights || project.highlights;
 
-  return {
+  return stripEmDashDeep({
     ...project,
     thumbnailUrl: toWebpProjectUrl(project.thumbnailUrl),
     highlights,
     images: Array.isArray(rawImages)
       ? rawImages.map((img) => ({ ...img, url: toWebpProjectUrl(img.url) }))
       : rawImages,
-  };
+  });
 }

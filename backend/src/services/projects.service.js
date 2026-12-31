@@ -1,4 +1,5 @@
 import { AppError } from '../utils/errors.js';
+import { stripEmDashDeep } from '../utils/textSanitizer.js';
 
 const projectSummarySelect = {
   id: true,
@@ -74,17 +75,19 @@ export function createProjectsService(prismaClient) {
       ]);
 
       return {
-        items,
+        items: items.map(stripEmDashDeep),
         meta: {
           page,
           limit,
           total,
           totalPages: Math.max(1, Math.ceil(total / limit)),
-          categories: categories.map((cat) => ({
-            slug: cat.slug,
-            name: cat.name,
-            count: cat._count.projects,
-          })),
+          categories: categories.map((cat) =>
+            stripEmDashDeep({
+              slug: cat.slug,
+              name: cat.name,
+              count: cat._count.projects,
+            })
+          ),
         },
       };
     },
@@ -99,7 +102,7 @@ export function createProjectsService(prismaClient) {
         throw new AppError(404, 'NOT_FOUND', 'Proyek tidak ditemukan.');
       }
 
-      return project;
+      return stripEmDashDeep(project);
     },
   };
 }

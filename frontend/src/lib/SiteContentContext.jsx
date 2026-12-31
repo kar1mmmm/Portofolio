@@ -9,6 +9,7 @@ import {
   skillGroups,
 } from '../data/siteData';
 import { fetchSiteContent } from './api';
+import { stripEmDashDeep } from './textSanitizer';
 
 const LEGACY_PROFILE_AVATAR_REGEX = /^\/images\/profile\.svg$/i;
 
@@ -51,7 +52,7 @@ export function SiteContentProvider({ children }) {
         const res = await fetchSiteContent();
         if (!active || !res?.data) return;
 
-        const incoming = res.data;
+        const incoming = stripEmDashDeep(res.data);
         setContent({
           profile: normalizeIncomingProfile(incoming.profile),
           focusAreas: Array.isArray(incoming.focusAreas) ? incoming.focusAreas : focusAreas,

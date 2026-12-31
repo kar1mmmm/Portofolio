@@ -347,6 +347,111 @@ describe('Custom JS CMS — Auth, RBAC/CSRF, Content & CRUD API', () => {
     assert.equal(res.body.data.focusAreas.length, defaultSiteContent.focusAreas.length);
     assert.ok(Array.isArray(res.body.data.skillGroups));
     assert.deepEqual(res.body.data.practicumReports, []);
+    assert.equal(JSON.stringify(res.body.data).includes(String.fromCharCode(0x2014)), false);
+  });
+
+  it('Sanitasi em-dash: GET /api/content dan GET /api/projects membersihkan simbol em-dash dari DB lama', async () => {
+    const emDash = String.fromCharCode(0x2014);
+    await mockPrisma.siteSection.upsert({
+      where: { key: 'profile' },
+      update: {
+        data: {
+          ...defaultSiteContent.profile,
+          campus: `S1 Informatika ${emDash} Universitas Andalas`,
+          missions: [
+            `Menerapkan prinsip keamanan aplikasi secara disiplin ${emDash} mulai dari validasi input.`,
+          ],
+        },
+      },
+      create: {
+        key: 'profile',
+        data: {
+          ...defaultSiteContent.profile,
+          campus: `S1 Informatika ${emDash} Universitas Andalas`,
+          missions: [
+            `Menerapkan prinsip keamanan aplikasi secara disiplin ${emDash} mulai dari validasi input.`,
+          ],
+        },
+      },
+    });
+    await mockPrisma.siteSection.upsert({
+      where: { key: 'experienceTimeline' },
+      update: {
+        data: [
+          {
+            period: '2026',
+            organization: `UKM Neo Telemetri ${emDash} Universitas Andalas`,
+            title: `Kontributor Utama Frontend ${emDash} CoralLink Web Platform`,
+            details: `Kalimat kustom ${emDash} tanpa em-dash setelah dibersihkan.`,
+          },
+        ],
+      },
+      create: {
+        key: 'experienceTimeline',
+        data: [
+          {
+            period: '2026',
+            organization: `UKM Neo Telemetri ${emDash} Universitas Andalas`,
+            title: `Kontributor Utama Frontend ${emDash} CoralLink Web Platform`,
+            details: `Kalimat kustom ${emDash} tanpa em-dash setelah dibersihkan.`,
+          },
+        ],
+      },
+    });
+
+    await mockPrisma.project.create({
+      data: {
+        slug: 'corallink-legacy',
+        title: `Proyek Frontend ${emDash} Metro Institute S2`,
+        shortDescription: `Ringkasan proyek (SDG 14 ${emDash} Life Below Water).`,
+        fullDescription: `Deskripsi lengkap (SDG 14 ${emDash} Life Below Water) ${emDash} catatan tambahan.`,
+        role: 'Kontributor Utama',
+        year: 2026,
+        featured: true,
+        sortOrder: 2,
+        repoUrl: 'https://github.com/kar1mmmm/corallink',
+        liveUrl: null,
+        thumbnailUrl: '/images/projects/corallink.webp',
+        thumbnailAlt: 'CoralLink',
+        techStack: ['React'],
+        highlights: [`Poin pertama ${emDash} detail`],
+        categoryId: 1,
+      },
+    });
+
+    const contentRes = await request(app).get('/api/content');
+    assert.equal(contentRes.status, 200);
+    assert.equal(JSON.stringify(contentRes.body.data).includes(emDash), false);
+    assert.equal(contentRes.body.data.profile.campus, 'S1 Informatika, Universitas Andalas');
+    assert.equal(
+      contentRes.body.data.profile.missions[0],
+      'Menerapkan prinsip keamanan aplikasi secara disiplin, mulai dari validasi input.'
+    );
+    assert.equal(
+      contentRes.body.data.experienceTimeline[0].organization,
+      'UKM Neo Telemetri Universitas Andalas'
+    );
+    assert.equal(
+      contentRes.body.data.experienceTimeline[0].title,
+      'Kontributor Utama Frontend pada CoralLink Web Platform'
+    );
+    assert.equal(
+      contentRes.body.data.experienceTimeline[0].details,
+      'Kalimat kustom, tanpa em-dash setelah dibersihkan.'
+    );
+
+    const listRes = await request(app).get('/api/projects');
+    assert.equal(listRes.status, 200);
+    assert.equal(JSON.stringify(listRes.body.data).includes(emDash), false);
+
+    const detailRes = await request(app).get('/api/projects/corallink-legacy');
+    assert.equal(detailRes.status, 200);
+    assert.equal(JSON.stringify(detailRes.body.data).includes(emDash), false);
+    assert.equal(detailRes.body.data.title, 'Proyek Frontend Metro Institute S2');
+    assert.equal(
+      detailRes.body.data.fullDescription,
+      'Deskripsi lengkap (SDG 14: Life Below Water), catatan tambahan.'
+    );
   });
 
   it('Autentikasi admin: login sukses dengan cookie HttpOnly, tolak kredensial salah, dan rate limit', async () => {

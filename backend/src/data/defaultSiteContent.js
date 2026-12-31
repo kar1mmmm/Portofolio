@@ -14,7 +14,7 @@ export const defaultSiteContent = {
     shortName: 'Abdul Karim',
     monogram: '</>',
     role: 'Software Developer & Mahasiswa Informatika',
-    campus: 'S1 Informatika — Universitas Andalas',
+    campus: 'S1 Informatika, Universitas Andalas',
     nim: '2511532029',
     cohort: 'Angkatan 2025 (Semester 3 Aktif)',
     location: 'Padang, Sumatera Barat, Indonesia',
@@ -31,7 +31,7 @@ export const defaultSiteContent = {
       'Menjadi Software Developer yang merancang perangkat lunak andal, aman, dan terstruktur dengan baik, serta terus bertumbuh menuju peran kepemimpinan teknis sebagai Chief Technology Officer (CTO).',
     missions: [
       'Memperkuat fondasi algoritma, struktur data, pemrograman berorientasi objek, dan arsitektur backend.',
-      'Menerapkan prinsip keamanan aplikasi secara disiplin — mulai dari validasi input, hashing kredensial, hingga penanganan galat yang aman.',
+      'Menerapkan prinsip keamanan aplikasi secara disiplin, mulai dari validasi input, hashing kredensial, hingga penanganan galat yang aman.',
       'Membangun rekam jejak karya nyata yang terbuka dan dapat diverifikasi melalui repositori GitHub serta komunitas teknologi kampus.',
     ],
     socials: [
@@ -100,7 +100,7 @@ export const defaultSiteContent = {
   educationTimeline: [
     {
       period: '2025 – Sekarang',
-      institution: 'Universitas Andalas — Padang, Sumatera Barat',
+      institution: 'Universitas Andalas, Padang, Sumatera Barat',
       title: 'S1 Informatika, Fakultas Teknologi Informasi (Angkatan 2025)',
       details:
         'Mahasiswa aktif Semester 3 (NIM 2511532029). Menyelesaikan dan mendokumentasikan praktikum Algoritma & Pemrograman, Struktur Data, Pemrograman Berorientasi Objek (Java), serta pengembangan Desain Web.',
@@ -110,13 +110,13 @@ export const defaultSiteContent = {
     {
       period: '2026',
       organization: 'Proyek Kolaborasi CoralLink (SDG 14)',
-      title: 'Kontributor Utama Frontend — CoralLink Web Platform',
+      title: 'Kontributor Utama Frontend pada CoralLink Web Platform',
       details:
         'Memimpin pengembangan antarmuka web platform konservasi & pendanaan terumbu karang CoralLink (45 commit di Zarnnonly/corallink) memakai React 19 & Vite 8: alur investor/admin, integrasi analisis karang berbasis AI, dark mode, dan optimasi aksesibilitas.',
     },
     {
       period: '2026',
-      organization: 'UKM Neo Telemetri — Universitas Andalas',
+      organization: 'UKM Neo Telemetri Universitas Andalas',
       title: 'Peserta Pelatihan & Capstone Frontend Web Programming',
       details:
         'Menyelesaikan rangkaian tugas HTML/CSS, React + Vite, hingga proyek akhir Capstone aplikasi katalog resep masakan ResepKuliner menggunakan React dan Bootstrap 5.',
@@ -157,7 +157,7 @@ export const defaultSiteContent = {
     },
     {
       period: '2026',
-      title: 'Pengembangan GUI Desktop Electron.js — TheRealAnnaKav',
+      title: 'Pengembangan GUI Desktop Electron.js untuk TheRealAnnaKav',
       details:
         'Merancang dan membangun antarmuka aplikasi desktop Electron.js untuk proyek kolaborasi pemindai malware TheRealAnnaKav yang terhubung dengan mesin pemindai berbasis C milik rekan kolaborator.',
     },
