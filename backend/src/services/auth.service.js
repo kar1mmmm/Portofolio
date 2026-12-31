@@ -1,9 +1,7 @@
 import crypto from 'node:crypto';
 import { AppError } from '../utils/errors.js';
-import { verifyPassword } from '../utils/password.js';
-import { signJwt } from '../utils/jwt.js';
-
-const DUMMY_SCRYPT_HASH = `scrypt$16384$8$1$${'0'.repeat(32)}$${'0'.repeat(128)}`;
+import { DUMMY_SCRYPT_HASH, verifyPassword } from '../utils/password.js';
+import { computePasswordFingerprint, signJwt } from '../utils/jwt.js';
 
 export function createAuthService(prismaClient, config) {
   return {
@@ -32,6 +30,7 @@ export function createAuthService(prismaClient, config) {
           username: user.username,
           displayName: user.displayName,
           csrf: csrfToken,
+          pwh: computePasswordFingerprint(user.passwordHash, config.JWT_SECRET),
         },
         config.JWT_SECRET,
         config.SESSION_TTL_SECONDS

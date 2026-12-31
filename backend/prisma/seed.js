@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
 import { SITE_SECTION_KEYS, defaultSiteContent } from '../src/data/defaultSiteContent.js';
-import { hashPassword } from '../src/utils/password.js';
+import { hashPassword, validateAdminCredentials } from '../src/utils/password.js';
 
 const prisma = new PrismaClient();
 
@@ -632,9 +632,7 @@ async function main() {
   const adminDisplayName = process.env.CMS_ADMIN_DISPLAY_NAME?.trim() || adminUsername;
 
   if (adminUsername && adminPassword) {
-    if (adminPassword.length < 8) {
-      throw new Error('CMS_ADMIN_PASSWORD minimal harus 8 karakter.');
-    }
+    validateAdminCredentials({ username: adminUsername, password: adminPassword });
     const passwordHash = await hashPassword(adminPassword);
     await prisma.adminUser.upsert({
       where: { username: adminUsername },

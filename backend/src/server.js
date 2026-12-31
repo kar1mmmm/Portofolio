@@ -2,7 +2,9 @@ import { env } from './config/env.js';
 import { prisma } from './config/prisma.js';
 import { createApp } from './app.js';
 
+const SHUTDOWN_TIMEOUT_MS = 10000;
 const app = createApp({ prismaClient: prisma, config: env });
+let isShuttingDown = false;
 
 const server = app.listen(env.PORT, async (err) => {
   if (err) {
@@ -19,23 +21,43 @@ const server = app.listen(env.PORT, async (err) => {
   console.log(`Server API portofolio berjalan di http://localhost:${env.PORT} (${env.NODE_ENV})`);
 });
 
-async function shutdown(signal) {
+server.headersTimeout = 15000;
+server.requestTimeout = 30000;
+server.keepAliveTimeout = 5000;
+
+async function shutdown(signal, exitCode = 0) {
+  if (isShuttingDown) return;
+  isShuttingDown = true;
+
   console.log(`Menerima sinyal ${signal}, menutup server dengan aman...`);
+
+  const forceTimer = setTimeout(async () => {
+    console.error('[FATAL] Batas waktu shutdown terlampaui, memutus koneksi aktif.');
+    if (typeof server.closeAllConnections === 'function') {
+      server.closeAllConnections();
+    }
+    await prisma.$disconnect().catch(() => {});
+    process.exit(1);
+  }, SHUTDOWN_TIMEOUT_MS);
+  forceTimer.unref();
+
+  if (typeof server.closeIdleConnections === 'function') {
+    server.closeIdleConnections();
+  }
+
   server.close(async () => {
-    await prisma.$disconnect();
-    process.exit(0);
+    clearTimeout(forceTimer);
+    await prisma.$disconnect().catch(() => {});
+    process.exit(exitCode);
   });
 }
 
-process.on('SIGINT', () => shutdown('SIGINT'));
-process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT', 0));
+process.on('SIGTERM', () => shutdown('SIGTERM', 0));
 
 process.on('unhandledRejection', (reason) => {
   console.error('[FATAL] Unhandled Promise Rejection:', reason instanceof Error ? reason.message : reason);
-  server.close(async () => {
-    await prisma.$disconnect();
-    process.exit(1);
-  });
+  shutdown('unhandledRejection', 1);
 });
 
 process.on('uncaughtException', (err) => {

@@ -2,41 +2,93 @@ import 'dotenv/config';
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
 import { PrismaClient } from '@prisma/client';
-import { hashPassword } from '../src/utils/password.js';
+import { hashPassword, validateAdminCredentials } from '../src/utils/password.js';
 
 const prisma = new PrismaClient();
+
+function promptHidden(promptText) {
+  if (!input.isTTY || typeof input.setRawMode !== 'function') {
+    const rl = readline.createInterface({ input, output });
+    return rl.question(promptText).finally(() => rl.close());
+  }
+
+  return new Promise((resolve, reject) => {
+    let value = '';
+    output.write(promptText);
+    const wasRaw = Boolean(input.isRaw);
+    input.setRawMode(true);
+    input.resume();
+    input.setEncoding('utf8');
+
+    const cleanup = () => {
+      input.removeListener('data', onData);
+      if (!wasRaw) {
+        input.setRawMode(false);
+      }
+      input.pause();
+    };
+
+    const onData = (chunk) => {
+      for (let i = 0; i < chunk.length; i += 1) {
+        const ch = chunk[i];
+        if (ch === '\r' || ch === '\n' || ch === '\u0004') {
+          cleanup();
+          output.write('\n');
+          resolve(value);
+          return;
+        }
+        if (ch === '\u0003') {
+          cleanup();
+          output.write('\n');
+          reject(new Error('Input dibatalkan oleh pengguna.'));
+          return;
+        }
+        if (ch === '\u007f' || ch === '\b') {
+          if (value.length > 0) {
+            value = value.slice(0, -1);
+            output.write('\b \b');
+          }
+          continue;
+        }
+        if (ch === '\x1b') {
+          break;
+        }
+        if (ch >= ' ') {
+          value += ch;
+          output.write('*');
+        }
+      }
+    };
+
+    input.on('data', onData);
+  });
+}
+
+async function promptLine(promptText) {
+  const rl = readline.createInterface({ input, output });
+  try {
+    return (await rl.question(promptText)).trim();
+  } finally {
+    rl.close();
+  }
+}
 
 async function resolveAdminInput() {
   let username = process.env.CMS_ADMIN_USERNAME?.trim() || '';
   let password = process.env.CMS_ADMIN_PASSWORD || '';
   let displayName = process.env.CMS_ADMIN_DISPLAY_NAME?.trim() || '';
 
-  if (!username || !password) {
-    const rl = readline.createInterface({ input, output });
-    try {
-      if (!username) {
-        username = (await rl.question('Username admin CMS (2-60 karakter): ')).trim();
-      }
-      if (!password) {
-        password = await rl.question('Password admin CMS (minimal 8 karakter): ');
-      }
-      if (!displayName) {
-        displayName = (await rl.question('Nama tampilan admin [Administrator]: ')).trim();
-      }
-    } finally {
-      rl.close();
-    }
+  if (!username) {
+    username = await promptLine('Username admin CMS (2-60 karakter): ');
+  }
+  if (!password) {
+    password = await promptHidden('Password admin CMS (8-128 karakter, tersembunyi): ');
+  }
+  if (!displayName) {
+    displayName = await promptLine('Nama tampilan admin [Administrator]: ');
   }
 
-  if (username.length < 2 || username.length > 60) {
-    throw new Error('Username admin harus 2-60 karakter.');
-  }
-  if (!/^[a-zA-Z0-9._-]+$/.test(username)) {
-    throw new Error('Username admin hanya boleh berisi huruf, angka, titik, garis bawah, atau tanda hubung.');
-  }
-  if (password.length < 8 || password.length > 128) {
-    throw new Error('Password admin harus 8-128 karakter.');
-  }
+  validateAdminCredentials({ username, password });
 
   return {
     username,

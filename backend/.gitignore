@@ -1,5 +1,11 @@
 node_modules/
 .env
-.env.local
+.env.*
+!.env.example
 coverage/
 *.log
+
+# Local agent definitions
+MARCUS.md
+ALISTAIR.md
+ARTHUR.md

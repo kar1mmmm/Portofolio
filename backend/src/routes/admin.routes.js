@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import express, { Router } from 'express';
 import { requireJson } from '../middleware/requireJson.js';
 import { validate } from '../middleware/validate.js';
 import {
@@ -11,7 +11,11 @@ import {
   updateMessageBodySchema,
 } from '../schemas/cms.schema.js';
 
-export function createAdminRouter(adminController, requireAdminAuth) {
+export function createAdminRouter(
+  adminController,
+  requireAdminAuth,
+  jsonParser = express.json({ limit: '150kb' })
+) {
   const router = Router();
 
   router.use(requireAdminAuth);
@@ -23,12 +27,14 @@ export function createAdminRouter(adminController, requireAdminAuth) {
   router.post(
     '/projects',
     requireJson,
+    jsonParser,
     validate({ body: projectBodySchema }),
     adminController.createProject
   );
   router.put(
     '/projects/:id',
     requireJson,
+    jsonParser,
     validate({ params: idParamsSchema, body: projectBodySchema }),
     adminController.updateProject
   );
@@ -39,12 +45,14 @@ export function createAdminRouter(adminController, requireAdminAuth) {
   router.post(
     '/categories',
     requireJson,
+    jsonParser,
     validate({ body: categoryBodySchema }),
     adminController.createCategory
   );
   router.put(
     '/categories/:id',
     requireJson,
+    jsonParser,
     validate({ params: idParamsSchema, body: categoryBodySchema }),
     adminController.updateCategory
   );
@@ -59,6 +67,7 @@ export function createAdminRouter(adminController, requireAdminAuth) {
   router.put(
     '/content/:key',
     requireJson,
+    jsonParser,
     validate({ params: contentKeyParamsSchema, body: updateContentBodySchema }),
     adminController.updateContent
   );
@@ -72,6 +81,7 @@ export function createAdminRouter(adminController, requireAdminAuth) {
   router.patch(
     '/messages/:id',
     requireJson,
+    jsonParser,
     validate({ params: idParamsSchema, body: updateMessageBodySchema }),
     adminController.updateMessage
   );

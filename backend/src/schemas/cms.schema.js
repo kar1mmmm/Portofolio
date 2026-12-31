@@ -3,10 +3,18 @@ import { SITE_SECTION_KEYS } from '../data/defaultSiteContent.js';
 
 const slugRegex = /^[a-z0-9-]+$/;
 const iconClassRegex = /^bi-[a-z0-9-]+$/;
+const MYSQL_INT32_MAX = 2147483647;
+const RELATIVE_ASSET_PATH_REGEX = /^\/[A-Za-z0-9][A-Za-z0-9._/-]*$/;
+const TRUSTED_GOOGLE_MAP_HOSTS = new Set([
+  'www.google.com',
+  'maps.google.com',
+  'www.google.co.id',
+]);
 
 function isSafeHttpUrl(val) {
   try {
     const parsed = new URL(val);
+    if (parsed.username || parsed.password) return false;
     return parsed.protocol === 'http:' || parsed.protocol === 'https:';
   } catch {
     return false;
@@ -15,10 +23,57 @@ function isSafeHttpUrl(val) {
 
 function isSafeRelativeAssetPath(val) {
   if (typeof val !== 'string') return false;
-  if (!val.startsWith('/') || val.startsWith('//')) return false;
-  if (val.includes('..')) return false;
-  if (/[\x00-\x1f\s]/.test(val)) return false;
+  if (!val.startsWith('/') || val.startsWith('//') || val.startsWith('/\\')) return false;
+  if (val.includes('\\') || val.includes('..') || val.includes('%') || val.includes('//')) {
+    return false;
+  }
+  if (/[\x00-\x1f\x7f\s?#]/.test(val)) return false;
+  if (!RELATIVE_ASSET_PATH_REGEX.test(val)) return false;
+
+  const segments = val.slice(1).split('/');
+  if (segments.some((segment) => segment === '' || segment === '.' || segment === '..')) {
+    return false;
+  }
+
   return true;
+}
+
+function isSafeMapEmbedUrl(val) {
+  try {
+    const parsed = new URL(val);
+    if (parsed.protocol !== 'https:') return false;
+    if (parsed.username || parsed.password) return false;
+
+    const host = parsed.hostname.toLowerCase();
+    if (TRUSTED_GOOGLE_MAP_HOSTS.has(host)) {
+      return parsed.pathname === '/maps' || parsed.pathname.startsWith('/maps/');
+    }
+    if (host === 'www.openstreetmap.org') {
+      return parsed.pathname === '/export/embed.html';
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function createPositiveInt32Schema(requiredMsg, invalidMsg) {
+  return z
+    .union(
+      [
+        z.number({ error: requiredMsg }),
+        z.string({ error: requiredMsg }).regex(/^[1-9]\d{0,9}$/, invalidMsg),
+      ],
+      { error: invalidMsg }
+    )
+    .transform((val) => (typeof val === 'string' ? Number(val) : val))
+    .pipe(
+      z
+        .number()
+        .int(invalidMsg)
+        .min(1, invalidMsg)
+        .max(MYSQL_INT32_MAX, 'ID melebihi batas maksimal integer 32-bit.')
+    );
 }
 
 function isSafeMailtoUrl(val) {
@@ -74,6 +129,16 @@ const safeSocialUrl = z
     'URL harus menggunakan protokol http://, https://, atau mailto: yang valid.'
   );
 
+const safeMapEmbedUrl = z
+  .string()
+  .trim()
+  .min(1, 'URL peta sematan wajib diisi.')
+  .max(500, 'URL peta sematan maksimal 500 karakter.')
+  .refine(
+    isSafeMapEmbedUrl,
+    'URL peta sematan harus menggunakan HTTPS dari origin peta tepercaya (Google Maps atau OpenStreetMap).'
+  );
+
 const safeIconClass = z
   .string()
   .trim()
@@ -82,10 +147,7 @@ const safeIconClass = z
 
 export const idParamsSchema = z
   .object({
-    id: z.coerce
-      .number({ error: 'ID harus berupa angka.' })
-      .int('ID harus berupa bilangan bulat.')
-      .positive('ID harus lebih dari 0.'),
+    id: createPositiveInt32Schema('ID harus berupa angka.', 'ID harus berupa bilangan bulat positif.'),
   })
   .strict();
 
@@ -191,10 +253,10 @@ export const projectBodySchema = z
       .array(z.string().trim().min(2, 'Poin highlight minimal 2 karakter.').max(400))
       .min(1, 'Minimal 1 poin highlight.')
       .max(15, 'Maksimal 15 poin highlight.'),
-    categoryId: z.coerce
-      .number({ error: 'Kategori wajib dipilih.' })
-      .int('ID kategori harus bilangan bulat.')
-      .positive('ID kategori tidak valid.'),
+    categoryId: createPositiveInt32Schema(
+      'Kategori wajib dipilih.',
+      'ID kategori harus berupa bilangan bulat positif.'
+    ),
     images: z.array(projectImageInputSchema).max(10, 'Maksimal 10 gambar galeri.').optional().default([]),
   })
   .strict();
@@ -239,7 +301,7 @@ const profileContentSchema = z
           .strict()
       )
       .max(10),
-    mapEmbedUrl: safeWebUrl,
+    mapEmbedUrl: safeMapEmbedUrl,
   })
   .strict();
 
